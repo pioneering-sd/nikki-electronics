@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ink: #0a0a0a;
+  --color-graphite: #141414;
+  --color-steel: #262624;
+  --color-paper: #f7f6f2;
+  --color-white: #ffffff;
+  --color-rule: #dedbd2;
+  --color-muted: #5e5c57;
+  --color-muted-dark: #a19e95;
+  --color-gold: #f6d413;
+  --color-gold-deep: #ce9d1c;
+  --color-gold-light: #ffed69;
+  --color-danger: #a3261b;
+  --color-danger-light: #ff9d8f;
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-full: 999px;
+
+  --container-site: 1360px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-fade-in: fade-in 180ms var(--ease-out);
+  --animate-fade-out: fade-out 150ms var(--ease-out);
+  --animate-pop-in: pop-in 180ms var(--ease-out);
+  --animate-slide-right: slide-right 240ms var(--ease-out);
+  --animate-slide-right-out: slide-right 180ms var(--ease-out) reverse forwards;
+  --animate-slide-left: slide-left 240ms var(--ease-out);
+  --animate-slide-left-out: slide-left 180ms var(--ease-out) reverse forwards;
+  --animate-pulse: pulse 1.6s ease-in-out infinite;
+
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes pop-in { from { opacity: 0; translate: 0 6px; } }
+  @keyframes slide-right { from { transform: translateX(100%); } }
+  @keyframes slide-left { from { transform: translateX(-100%); } }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+}
+
+/* Surface aware. .on-dark flips the variables, so these must stay inline. */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+}
+
+@layer base {
+  :root {
+    --fg: #141414;
+    --soft: #5e5c57;
+    --line: #dedbd2;
+    --line-strong: #8c8980;
+    --focus: #0a0a0a;
+  }
+
+  html {
+    scroll-padding-top: 140px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *, ::before, ::after { border-color: var(--line); }
+
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  button:not(:disabled), [role="button"]:not(:disabled), select { cursor: pointer; }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+}
+
+@layer components {
+  .on-dark {
+    --fg: #ffffff;
+    --soft: #a19e95;
+    --line: #262624;
+    --line-strong: #6b6860;
+    --focus: #f6d413;
+    color: var(--fg);
+  }
+  .on-light {
+    --fg: #141414;
+    --soft: #5e5c57;
+    --line: #dedbd2;
+    --line-strong: #8c8980;
+    --focus: #0a0a0a;
+    color: var(--fg);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+  }
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 620;
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .price { font-variant-numeric: tabular-nums; }
+
+  /* Prices are prerendered in USD. When another country is saved, the inline
+     script in the layout sets this attribute before first paint and prices
+     stay blank, with their space kept, until the provider has converted them. */
+  html[data-price-pending] .price { visibility: hidden; }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+    transition: text-decoration-color 180ms;
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-site) + 5rem);
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+  @media (width >= 80rem) { padding-inline: 2.5rem; }
+}
+
+/* Scroll reveal. Transform only, so nothing is ever hidden if it is unsupported. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes reveal { from { transform: translateY(28px); } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
