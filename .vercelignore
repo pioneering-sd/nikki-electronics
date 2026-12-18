@@ -1,2 +1,4 @@
-artifcacts
-supabase
+/artifcacts
+/supabase
+/.agents
+/data
