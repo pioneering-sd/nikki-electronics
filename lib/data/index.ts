@@ -8,7 +8,7 @@ import * as supabase from "./supabase/source";
  * Reads Supabase when its keys are set, the sample catalogue otherwise.
  * DATA_SOURCE=mock or DATA_SOURCE=supabase decides it by hand.
  */
-const wanted = process.env.DATA_SOURCE ?? "supabase";
+const wanted = process.env.DATA_SOURCE || "supabase";
 if (process.env.DATA_SOURCE === "supabase" && !catalogueKeys) {
   console.warn("DATA_SOURCE is supabase but the Supabase keys are missing. Showing the sample catalogue.");
 }
