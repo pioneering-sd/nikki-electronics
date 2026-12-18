@@ -15,7 +15,7 @@ const silicone = {
 export const wipers = [
   buildProduct({
     slug: "diode-silicone-beam-wiper-blade", name: "Silicone Beam Wiper Blade", sku: "DIO-WB",
-    category: "wiper-blades", subcategory: "beam-wiper-blades", price: 14, keySpecs: "14 to 28 inch, 6 adapters",
+    category: "wiper-blades", subcategory: "", price: 14, keySpecs: "14 to 28 inch, 6 adapters",
     variants: wiperVariants("DIO-WB", 14, { soldOut: ["17", "28/C", "28/H", "24/B5"] }), bestSeller: true, createdAt: "2026-12-05",
     images: [img.beamBlade, img.beamConnector, img.beamPack, img.beamPoster, img.comparison, img.adapterChart],
     description: "One-piece silicone beam blade with a full-length spoiler. 14 to 28 inch, sold singly with the adapter you choose.",
@@ -28,7 +28,7 @@ export const wipers = [
   }),
   buildProduct({
     slug: "diode-silicone-hybrid-wiper-blade", name: "Silicone Hybrid Wiper Blade", sku: "DIO-WH",
-    category: "wiper-blades", subcategory: "hybrid-wiper-blades", price: 12.5, keySpecs: "14 to 28 inch, 6 adapters",
+    category: "wiper-blades", subcategory: "", price: 12.5, keySpecs: "14 to 28 inch, 6 adapters",
     variants: wiperVariants("DIO-WH", 12.5, { soldOut: ["14", "26/B2"] }), bestSeller: true, createdAt: "2026-12-05",
     images: [img.hybridBlade, img.hybridDetail, img.hybridPoster, img.comparison, img.adapterChart],
     description: "A framed silicone blade under a hard outer shell. Keeps the multi-point pressure of a framed blade and covers the joints.",
@@ -41,7 +41,7 @@ export const wipers = [
   }),
   buildProduct({
     slug: "diode-silicone-flat-wiper-blade", name: "Silicone Flat Wiper Blade", sku: "DIO-WF",
-    category: "wiper-blades", subcategory: "flat-wiper-blades", price: 11, keySpecs: "14 to 28 inch, 6 adapters",
+    category: "wiper-blades", subcategory: "", price: 11, keySpecs: "14 to 28 inch, 6 adapters",
     variants: wiperVariants("DIO-WF", 11, { soldOut: ["19", "28"] }), createdAt: "2026-12-05",
     images: [img.flatSplash, img.flatConnector, img.flatPoster, img.comparison, img.adapterChart],
     description: "Low profile silicone blade with a clip-on adapter. The lightest blade in the range, with a red marker line along the spine.",
@@ -54,7 +54,7 @@ export const wipers = [
   }),
   buildProduct({
     slug: "diode-silicone-beam-wiper-blade-pair", name: "Silicone Beam Blade Pair", sku: "DIO-WB2",
-    category: "wiper-blades", subcategory: "beam-wiper-blades", price: 26, keySpecs: "Driver and passenger set",
+    category: "wiper-blades", subcategory: "", price: 26, keySpecs: "Driver and passenger set",
     variants: choiceVariants("DIO-WB2", "Pair", [['16" + 24"', 26], ['18" + 24"', 27], ['18" + 26"', 28], ['20" + 26"', 29, false], ['22" + 22"', 28]]), createdAt: "2026-12-06",
     images: [img.beamPack, img.beamBlade, img.beamConnector, img.adapterChart],
     description: "Both front blades in one pack, in five common length pairs. Supplied with the A and B1 adapters.",
@@ -64,7 +64,7 @@ export const wipers = [
   }),
   buildProduct({
     slug: "diode-rear-wiper-blade", name: "Rear Wiper Blade", sku: "DIO-WR",
-    category: "wiper-blades", subcategory: "rear-wipers-and-refills", price: 9, keySpecs: "10 to 16 inch, rear glass",
+    category: "wiper-blades", subcategory: "", price: 9, keySpecs: "10 to 16 inch, rear glass",
     variants: choiceVariants("DIO-WR", "Rear length", [['10"', 9], ['12"', 9], ['14"', 9.5], ['16"', 10, false]]), createdAt: "2026-07-30",
     description: "Silicone rear blade for hatchbacks and SUVs, with clips for the common rear arms.",
     specs: [["Type", "Rear blade"], ["Wiping edge", "Silicone"], ["Lengths", '10" to 16"'], ["Sold as", "Single blade"]],
@@ -73,7 +73,7 @@ export const wipers = [
   }),
   buildProduct({
     slug: "diode-silicone-wiper-refill", name: "Silicone Wiper Refill", sku: "DIO-WX",
-    category: "wiper-blades", subcategory: "rear-wipers-and-refills", price: 5.5, keySpecs: "Cut to length, pair",
+    category: "wiper-blades", subcategory: "", price: 5.5, keySpecs: "Cut to length, pair",
     variants: choiceVariants("DIO-WX", "Width", [["6 mm", 5.5], ["8 mm", 5.5]]), createdAt: "2026-06-14",
     description: "Replacement silicone edge for framed blades. 28 inch strips that you cut to length.",
     specs: [["Material", "Silicone"], ["Length", '28", cut to fit'], ["Widths", "6 mm and 8 mm"], ["Sold as", "Pair"]],

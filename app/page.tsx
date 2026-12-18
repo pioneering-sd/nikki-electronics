@@ -10,8 +10,8 @@ import { VideoRow } from "@/components/home/video-row";
 import { WiperFeature } from "@/components/home/wiper-feature";
 import { ProductGrid } from "@/components/product/product-card";
 import { siteConfig } from "@/config/site";
-import { getBestSellers, getProducts } from "@/lib/data";
-import { buildFacets } from "@/lib/listing";
+import { getBestSellers, listProducts } from "@/lib/data";
+import { emptyFilters } from "@/lib/listing";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
@@ -21,14 +21,19 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+/** Matches the hour that catalogue reads are kept. */
+export const revalidate = 3600;
+
 export default async function HomePage() {
-  const [products, bestSellers] = await Promise.all([getProducts(), getBestSellers(8)]);
-  const { sockets, lengths, adapters } = buildFacets(products);
+  const facetsOf = async (collection: string) => (await listProducts({ collection, filters: emptyFilters, page: 1 })).facets;
+  const [bestSellers, headlights, fogLights, wipers] = await Promise.all([
+    getBestSellers(8), facetsOf("led-headlights"), facetsOf("fog-lights"), facetsOf("wiper-blades"),
+  ]);
   return (
     <>
       <Hero />
       <CategoryTiles />
-      <FindYourFit sockets={sockets} lengths={lengths} adapters={adapters} />
+      <FindYourFit sockets={{ "led-headlights": headlights.sockets, "fog-lights": fogLights.sockets }} lengths={wipers.lengths} adapters={wipers.adapters} />
       <section aria-labelledby="best-title" className="container-site py-16 md:py-24">
         <div className="mb-8 flex items-end justify-between gap-6 md:mb-10">
           <h2 id="best-title" className="display text-[2rem] md:text-[2.75rem]">Best sellers</h2>

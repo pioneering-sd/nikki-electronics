@@ -63,7 +63,7 @@ const bulb = (seed: BulbSeed) =>
 export const headlights = [
   bulb({
     slug: "diode-h140-led-headlight-bulb", name: "H140 LED Headlight Bulb", sku: "DIO-H140",
-    subcategory: "high-output-headlights", price: 64, watts: 140, lumens: "14,000", cooling: "Dual ball bearing fan", size: "78 x 34 mm",
+    subcategory: "top-level", price: 64, watts: 140, lumens: "14,000", cooling: "Dual ball bearing fan", size: "78 x 34 mm",
     soldOut: ["9012"], bestSeller: true, createdAt: "2026-11-20",
     description: "LED headlight bulb, 140W per pair, with the chips set where a halogen filament would sit. Seven sockets, 3-year warranty.",
     features: [
@@ -73,14 +73,14 @@ export const headlights = [
   }),
   bulb({
     slug: "diode-h90-led-headlight-bulb", name: "H90 LED Headlight Bulb", sku: "DIO-H90",
-    subcategory: "everyday-headlights", price: 39, watts: 90, lumens: "9,000", cooling: "Ball bearing fan", size: "72 x 32 mm",
+    subcategory: "middle-level", price: 39, watts: 90, lumens: "9,000", cooling: "Ball bearing fan", size: "72 x 32 mm",
     createdAt: "2026-09-12", warranty: "2 years",
     description: "LED headlight bulb, 90W per pair. The straightforward replacement for a worn halogen, in seven sockets.",
     features: [{ title: "Lower draw, less heat", body: "At 45W per side it runs cooler than our high output bulbs and suits cars with tight space behind the headlight." }],
   }),
   bulb({
     slug: "diode-h200-led-headlight-bulb", name: "H200 LED Headlight Bulb", sku: "DIO-H200",
-    subcategory: "high-output-headlights", price: 92, watts: 200, lumens: "20,000", cooling: "Dual fan with copper heat pipe", size: "88 x 38 mm",
+    subcategory: "top-level", price: 92, watts: 200, lumens: "20,000", cooling: "Dual fan with copper heat pipe", size: "88 x 38 mm",
     soldOut: ["H1", "9012"], createdAt: "2026-12-01",
     description: "Our highest output bulb, 200W per pair, with a copper heat pipe behind the LED board. 3-year warranty.",
     fit: "Needs about 55 mm behind the headlight. Measure before ordering, or ask us.",
@@ -91,7 +91,7 @@ export const headlights = [
   }),
   bulb({
     slug: "diode-plugfit-70-led-headlight-bulb", name: "PlugFit 70 LED Headlight Bulb", sku: "DIO-PF70",
-    subcategory: "plug-and-play-headlights", price: 34, watts: 70, lumens: "7,000", cooling: "Built-in fan, no external driver", size: "60 x 25 mm",
+    subcategory: "plug-and-play", price: 34, watts: 70, lumens: "7,000", cooling: "Built-in fan, no external driver", size: "60 x 25 mm",
     bestSeller: true, createdAt: "2026-10-04", warranty: "2 years",
     description: "Halogen-size LED bulb, 70W per pair. No external driver box, and the stock dust cap goes back on in most cars.",
     fit: "Same length as a halogen bulb. Most stock dust caps close over it.",
@@ -99,7 +99,7 @@ export const headlights = [
   }),
   bulb({
     slug: "diode-p140-h4-mini-projector-led-bulb", name: "P140 H4 Mini Projector LED Bulb", sku: "DIO-P140",
-    subcategory: "mini-projector-headlights", price: 89, watts: 140, lumens: "14,000", cooling: "Dual fan", size: "98 x 42 mm", sockets: ["H4"],
+    subcategory: "", price: 89, watts: 140, lumens: "14,000", cooling: "Dual fan", size: "98 x 42 mm", sockets: ["H4"],
     bestSeller: true, createdAt: "2026-10-22",
     description: "An H4 LED bulb with its own projector lens. Gives reflector headlights a defined cut-off without opening the housing.",
     fit: "H4 reflector headlights only. Check that the lens clears the glare shield inside the housing.",

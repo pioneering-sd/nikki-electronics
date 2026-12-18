@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const points = [
-  { title: "Genuine products", body: "Every part comes from Diode, and every pack carries the SKU shown on its product page." },
-  { title: "Warranty by product", body: "6 months to 3 years, written on every product page and on the card in the box.", link: { label: "Read the refund policy", href: "/refunds" } },
+  { title: "Genuine products", body: "Every part is sold under its own brand name, with the specification on its product page." },
+  { title: "Warranty by product", body: "Where a part has a warranty, the period is written on its product page.", link: { label: "Read the refund policy", href: "/refunds" } },
   { title: "International shipping", body: "Choose your country once and see prices in your own currency. Cost and delivery time are confirmed before you pay.", link: { label: "Shipping details", href: "/shipping" } },
   { title: "Help with fitment", body: "Send us your make, model and year, or a photo of the old part. We will tell you which one fits before you order.", link: { label: "Contact us", href: "/contact" } },
 ];

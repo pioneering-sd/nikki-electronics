@@ -10,7 +10,7 @@ const MAT_FITMENT = [
 export const floorMats = [
   buildProduct({
     slug: "diode-molded-tpe-floor-mat-set", name: "Molded TPE Floor Mat Set", sku: "DIO-MT",
-    category: "floor-mats", subcategory: "molded-floor-mats", price: 79, keySpecs: "Front and rear, raised edge",
+    category: "floor-mats", subcategory: "", price: 79, keySpecs: "Front and rear, raised edge",
     variants: matVariants("DIO-MT", 79, ["Black", "Gray", "Beige"], ["Nissan Patrol", "Fortuner 2016 on Beige", "City 2020 on Gray"]), bestSeller: true, createdAt: "2026-11-15",
     description: "Molded TPE mats with a raised edge that holds water, mud and sand. Front and rear set, cut to your vehicle.",
     specs: [["Material", "TPE"], ["Edge height", "30 mm"], ["Pieces", "3, rear is one piece"], ["Backing", "Anti-slip, uses factory hooks"], ["Cleaning", "Hose down"]],
@@ -19,7 +19,7 @@ export const floorMats = [
   }),
   buildProduct({
     slug: "diode-all-weather-rubber-mat-set", name: "All-Weather Rubber Mat Set", sku: "DIO-MR",
-    category: "floor-mats", subcategory: "molded-floor-mats", price: 54, keySpecs: "Front and rear, deep channel",
+    category: "floor-mats", subcategory: "", price: 54, keySpecs: "Front and rear, deep channel",
     variants: matVariants("DIO-MR", 54, ["Black", "Gray"], ["Civic"]), createdAt: "2026-08-09",
     description: "Heavy rubber mats with deep channels, for work vehicles, sand and wet seasons.",
     specs: [["Material", "Natural and synthetic rubber"], ["Channel depth", "9 mm"], ["Pieces", "4"], ["Cleaning", "Hose down"]],
@@ -28,7 +28,7 @@ export const floorMats = [
   }),
   buildProduct({
     slug: "diode-pvc-coil-mat-set", name: "PVC Coil Mat Set", sku: "DIO-MC",
-    category: "floor-mats", subcategory: "coil-and-carpet-mats", price: 48, keySpecs: "Front and rear, 14 mm coil",
+    category: "floor-mats", subcategory: "", price: 48, keySpecs: "Front and rear, 14 mm coil",
     variants: matVariants("DIO-MC", 48, ["Black", "Gray", "Beige"], ["Beige"]), createdAt: "2026-07-21",
     description: "14 mm PVC coil that lets dust fall through, so the surface looks clean between washes.",
     specs: [["Material", "PVC coil"], ["Thickness", "14 mm"], ["Pieces", "4"], ["Cleaning", "Shake out or rinse"]],
@@ -37,7 +37,7 @@ export const floorMats = [
   }),
   buildProduct({
     slug: "diode-tufted-carpet-mat-set", name: "Tufted Carpet Mat Set", sku: "DIO-MP",
-    category: "floor-mats", subcategory: "coil-and-carpet-mats", price: 62, keySpecs: "Front and rear, stitched edge",
+    category: "floor-mats", subcategory: "", price: 62, keySpecs: "Front and rear, stitched edge",
     variants: matVariants("DIO-MP", 62, ["Black", "Beige"]), createdAt: "2026-05-27",
     description: "Dense tufted carpet with a stitched edge and a rubber heel pad. The factory look, replaced.",
     specs: [["Material", "Tufted polypropylene"], ["Heel pad", "Rubber, driver side"], ["Pieces", "4"], ["Cleaning", "Vacuum"]],
@@ -46,7 +46,7 @@ export const floorMats = [
   }),
   buildProduct({
     slug: "diode-tpe-trunk-liner", name: "TPE Trunk Liner", sku: "DIO-ML",
-    category: "floor-mats", subcategory: "trunk-liners", price: 58, keySpecs: "One piece, raised edge",
+    category: "floor-mats", subcategory: "", price: 58, keySpecs: "One piece, raised edge",
     variants: matVariants("DIO-ML", 58, ["Black"], ["Seltos", "Hilux"]), createdAt: "2026-10-11",
     description: "One-piece molded liner for the cargo area. Holds spills and lifts out to rinse.",
     specs: [["Material", "TPE"], ["Edge height", "40 mm"], ["Pieces", "1"], ["Cleaning", "Hose down"]],
@@ -58,7 +58,7 @@ export const floorMats = [
 export const accessories = [
   buildProduct({
     slug: "diode-canbus-decoder-pair", name: "CANbus Decoder Pair", sku: "DIO-AD",
-    category: "accessories", subcategory: "bulb-fitting-parts", price: 16, keySpecs: "Stops bulb warnings",
+    category: "accessories", subcategory: "", price: 16, keySpecs: "Stops bulb warnings",
     variants: socketVariants("DIO-AD", 16, ["H1", "H4", "H7", "H11", "9005", "9006"], ["H1"]), bestSeller: true, createdAt: "2026-09-02",
     description: "Plugs in between the car and an LED bulb to stop flicker and bulb warnings on the dash.",
     specs: [["Input voltage", "9 to 16V DC"], ["Load", "Up to 60W per side"], ["Housing", "Potted aluminum"], ["Sold as", "Pair"]],
@@ -67,7 +67,7 @@ export const accessories = [
   }),
   buildProduct({
     slug: "diode-h4-relay-harness", name: "H4 Relay Harness", sku: "DIO-AH",
-    category: "accessories", subcategory: "bulb-fitting-parts", price: 19, keySpecs: "Battery feed, 40A relays",
+    category: "accessories", subcategory: "", price: 19, keySpecs: "Battery feed, 40A relays",
     createdAt: "2026-04-18",
     description: "Feeds H4 headlights straight from the battery through two 40A relays, and takes the load off the factory switch.",
     specs: [["Relays", "2 x 40A"], ["Cable", "2.5 sq mm copper"], ["Fuse", "30A, inline"], ["Connectors", "H4, ceramic"]],
@@ -76,7 +76,7 @@ export const accessories = [
   }),
   buildProduct({
     slug: "diode-silicone-headlight-dust-caps", name: "Silicone Headlight Dust Caps", sku: "DIO-AC",
-    category: "accessories", subcategory: "bulb-fitting-parts", price: 11, keySpecs: "Extra depth for LED bulbs",
+    category: "accessories", subcategory: "", price: 11, keySpecs: "Extra depth for LED bulbs",
     variants: choiceVariants("DIO-AC", "Diameter", [["70 mm", 11], ["80 mm", 11], ["90 mm", 12], ["100 mm", 12, false]]), createdAt: "2026-03-30",
     description: "Deeper caps for headlights where the stock cover no longer closes over an LED bulb.",
     specs: [["Material", "Silicone"], ["Depth", "45 mm"], ["Sold as", "Pair"]],
@@ -85,7 +85,7 @@ export const accessories = [
   }),
   buildProduct({
     slug: "diode-t10-interior-led-bulbs", name: "T10 Interior LED Bulbs", sku: "DIO-AT",
-    category: "accessories", subcategory: "interior-lighting", price: 8, keySpecs: "Pack of 4, 6000K",
+    category: "accessories", subcategory: "", price: 8, keySpecs: "Pack of 4, 6000K",
     createdAt: "2026-06-02",
     description: "T10 wedge bulbs for cabin, plate and parking lights. Pack of four.",
     specs: [["Base", "T10 wedge"], ["Power", "2W each"], ["Color temperature", "6000K"], ["Polarity", "Works either way round"], ["Sold as", "Pack of 4"]],
@@ -94,7 +94,7 @@ export const accessories = [
   }),
   buildProduct({
     slug: "diode-festoon-led-bulbs", name: "Festoon LED Bulbs", sku: "DIO-AF",
-    category: "accessories", subcategory: "interior-lighting", price: 8, keySpecs: "Pack of 2, 31 to 41 mm",
+    category: "accessories", subcategory: "", price: 8, keySpecs: "Pack of 2, 31 to 41 mm",
     variants: choiceVariants("DIO-AF", "Festoon length", [["31 mm", 8], ["36 mm", 8], ["39 mm", 8], ["41 mm", 8]]), createdAt: "2026-06-02",
     description: "Festoon LEDs for dome, trunk and plate lights. Pack of two.",
     specs: [["Base", "Festoon"], ["Power", "3W each"], ["Color temperature", "6000K"], ["Sold as", "Pack of 2"]],
@@ -103,7 +103,7 @@ export const accessories = [
   }),
   buildProduct({
     slug: "diode-wiper-adapter-kit", name: "Wiper Adapter Kit", sku: "DIO-AK",
-    category: "accessories", subcategory: "wiper-adapters", price: 6, images: [wiperImages.adapterChart], keySpecs: "All six types, pair of each",
+    category: "accessories", subcategory: "", price: 6, images: [wiperImages.adapterChart], keySpecs: "All six types, pair of each",
     createdAt: "2026-12-05",
     description: "A pair of every Diode blade adapter: A, B1, B2, B5, C and H. For workshops, or if you change cars often.",
     specs: [["Types", "A, B1, B2, B5, C, H"], ["Material", "POM plastic"], ["Pieces", "12"]],

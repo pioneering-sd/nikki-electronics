@@ -1,12 +1,14 @@
-/**
- * Turns a stored image path into a URL.
- * Today images live in /public/products. When they move to Supabase Storage,
- * set NEXT_PUBLIC_PRODUCT_IMAGE_SOURCE=supabase and every image follows.
- */
-export function getImageUrl(path: string): string {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (process.env.NEXT_PUBLIC_PRODUCT_IMAGE_SOURCE === "supabase" && supabaseUrl) {
-    return `${supabaseUrl}/storage/v1/object/public/product-images/${path}`;
-  }
-  return `/products/${path}`;
+import { catalogueKeys } from "@/lib/supabase/keys";
+
+/** Widths the importer stores. See scripts/catalogue/lib/images.ts. */
+export type StoredWidth = 600 | 1600;
+
+/** Files in public/products carry an extension. Uploaded photos do not, because each has two sizes. */
+export const isStored = (path: string) => !/\.[a-z]+$/.test(path);
+
+/** Turns a stored image path into a URL. */
+export function getImageUrl(path: string, width: StoredWidth = 1600): string {
+  return isStored(path) && catalogueKeys
+    ? `${catalogueKeys.url}/storage/v1/object/public/product-images/${path}-${width}.webp`
+    : `/products/${path}`;
 }

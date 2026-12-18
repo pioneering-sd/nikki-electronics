@@ -1,12 +1,12 @@
 # Diode storefront
 
-Product website for Diode, the automotive brand of Nikki Electronics. This is the UI phase: every page is built and runs on sample data. Login, checkout, orders, payments, email and the admin panel are not connected.
+Product website for Diode, the automotive brand of Nikki Electronics. The catalogue and the enquiry forms run on Supabase. Without its keys the site shows a sample catalogue and the forms only check their fields. Login, checkout, orders, payments, email and the admin panel are not connected.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix primitives.
 
 ## Run it
 
-Needs Node 20.9 or later.
+Needs Node 20.9 or later for the site, and Node 21 or later for the catalogue scripts.
 
 ```bash
 npm install
@@ -43,17 +43,71 @@ Prices are stored as `Money`: a USD base with optional fixed prices per country.
 
 The rates are dummy values. For live rates, replace `lib/currency/rates.ts` or its import in `components/currency/currency-provider.tsx`.
 
-## Connecting Supabase
+## Database and catalogue
 
-Pages read data only through `lib/data/index.ts`, and its functions are already async.
+Pages read through `lib/data/index.ts`, which picks the live catalogue (`lib/data/supabase/`) when the Supabase keys are set and the sample one (`lib/data/mock/`) when they are not. `DATA_SOURCE=mock` or `DATA_SOURCE=supabase` decides it by hand. Set the keys only after the products are loaded, otherwise the shop is empty.
 
-1. Create a project and run `supabase/migrations/20261216000000_initial_schema.sql`. It creates the catalogue tables, row level security and the `product-images` bucket. Visitors can read published products and send a dealer enquiry. They cannot read enquiries.
-2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-3. Replace the function bodies in `lib/data/index.ts` with queries through `createCatalogueClient()` from `lib/supabase/server.ts`. Keep the return types and the pages need no changes.
-4. Upload photos to the bucket under the same paths as `public/products/`, then set `NEXT_PUBLIC_PRODUCT_IMAGE_SOURCE=supabase`.
-5. Set `dynamicParams` to `true` in `app/products/[slug]/page.tsx` and `app/collections/[slug]/page.tsx`, so products added after a build get a page. Choose a `revalidate` time as well.
+Catalogue pages are kept for an hour. To show a change at once:
 
-`SUPABASE_SECRET_KEY` bypasses row level security. Use it only on the server.
+```bash
+curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" https://<site>/api/revalidate
+```
+
+Contact and dealer enquiries are saved to `contact_enquiries` and `dealer_enquiries`. Read them in Supabase Studio. No email is sent.
+
+### Environment variables
+
+Copy `.env.example` to `.env.local`, which git ignores.
+
+| Variable | Used by | Notes |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Site, scripts | Project address |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Site | Public. Reads published products and sends enquiries |
+| `SUPABASE_SECRET_KEY` | Scripts only | Bypasses row level security. Never prefix it with `NEXT_PUBLIC_`, and do not add it to Vercel |
+| `DATA_SOURCE` | Site | `supabase` or `mock`. Empty picks by keys |
+| `REVALIDATE_SECRET` | Site | Needed by `POST /api/revalidate` |
+
+Older projects show an `anon` key and a `service_role` key. Put `anon` in the publishable variable. The scripts also read `SUPABASE_SERVICE_ROLE_KEY`.
+
+### Commands, in order
+
+```bash
+npm run catalogue:crawl          # save X7's public product data to data/x7-raw (not in git)
+npm run catalogue:normalise      # clean it into data/catalogue.normalised.json
+npm run catalogue:review         # write data/import-review.md and .csv. Read these first
+
+supabase login
+supabase link --project-ref <ref>
+supabase db push                 # create the tables
+npm run db:types                 # write lib/supabase/database.types.ts
+
+npm run catalogue:push -- --dry-run
+npm run catalogue:push -- --limit 5
+npm run catalogue:push
+```
+
+- The crawl reads one page every 1.5 seconds and keeps what it has. Delete `data/x7-raw` to fetch again.
+- `npm run catalogue:normalise -- --from-dir <folder>` works from exported JSON files instead.
+- Correct a product title in `data/title-overrides.json`, then normalise again.
+- Pictures named in `data/excluded-images.json` are never downloaded or uploaded.
+- `--only <handle>` pushes one product.
+- The normalised catalogue, the review files and the excluded-pictures list hold supplier content, so git ignores them. Keep a copy: `catalogue:push` needs them.
+
+### Running the import again
+
+- Products are matched by their X7 id, so nothing is duplicated and product addresses never change.
+- A product edited in Supabase Studio gets `manually_edited = true`, and imports skip it completely, stock and price included. Set it back to `false` to let the next import update it.
+- Photos are compared by content. Only new ones are uploaded. Photos hidden or approved by hand stay that way.
+- An interrupted push carries on when you run it again.
+- Migrations run as the same database user as Studio. One that updates product rows marks them as edited too.
+
+`products.source` says where a product came from: `x7_import`, `manual` (Diode's own and spreadsheet products) or `seed_dummy` (placeholders). `npm run catalogue:clear-dummy` lists the placeholders, and `npm run catalogue:clear-dummy -- --yes` deletes them.
+
+To add or edit products without code, see [docs/CATALOGUE.md](docs/CATALOGUE.md).
+
+## Third-party content
+
+The X-7SEVEN product data and photos belong to X-7SEVEN. Before opening the site to the public with them, make sure its written confirmation that Diode may use them is on file.
 
 ## Link previews and search engines
 

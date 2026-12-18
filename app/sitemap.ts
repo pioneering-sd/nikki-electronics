@@ -4,6 +4,8 @@ import { absoluteUrl } from "@/lib/seo/site-url";
 
 const pages = ["/", "/products", "/about", "/dealers", "/contact", "/faq", "/shipping", "/refunds", "/privacy", "/terms"];
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [collections, products] = await Promise.all([getCollections(), getProducts()]);
   return [

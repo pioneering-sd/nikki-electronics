@@ -8,7 +8,7 @@ import { mainNav, type NavItem } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
 const linkClass =
-  "relative flex h-full items-center whitespace-nowrap text-[0.9375rem] text-white/85 transition-colors hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform";
+  "relative flex h-full items-center whitespace-nowrap text-[0.8125rem] text-white/85 xl:text-[0.9375rem] transition-colors hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform";
 
 function NavEntry({ item, active }: { item: NavItem; active: boolean }) {
   const [open, setOpen] = useState(false);
@@ -52,7 +52,7 @@ function NavEntry({ item, active }: { item: NavItem; active: boolean }) {
         aria-expanded={open}
         aria-label={`${item.label} menu`}
         onClick={() => setOpen((current) => !current)}
-        className="grid h-9 w-6 place-items-center text-soft hover:text-white"
+        className="grid h-9 w-6 place-items-center lg:max-xl:w-5 text-soft hover:text-white"
       >
         <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} aria-hidden />
       </button>
@@ -83,7 +83,7 @@ export function MainNav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="hidden border-t border-line lg:block">
-      <ul className="container-site flex h-12 items-center gap-8 transition-[height] group-data-compact/header:h-11 xl:gap-10">
+      <ul className="container-site flex h-12 items-center justify-between gap-3 transition-[height] group-data-compact/header:h-11 xl:gap-5">
         {mainNav.map((item) => (
           <NavEntry key={item.href} item={item} active={pathname === item.href || (item.children?.some((child) => child.href === pathname) ?? false)} />
         ))}

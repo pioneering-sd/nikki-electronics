@@ -11,8 +11,8 @@ import { getCollectionBySlug, getProductBySlug, getProducts, getRelatedProducts 
 import { productJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-/** Unknown slugs return a real 404. Set to true once products come from Supabase. */
-export const dynamicParams = false;
+/** Matches the hour that catalogue reads are kept. New products get a page on first visit. */
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return (await getProducts()).map(({ slug }) => ({ slug }));
@@ -34,14 +34,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
-  const [collection, related] = await Promise.all([getCollectionBySlug(product.category), getRelatedProducts(product)]);
+  const [collection, related] = await Promise.all([getCollectionBySlug(product.subcategory || product.category), getRelatedProducts(product)]);
 
   return (
     <>
       <JsonLd data={productJsonLd(product)} />
       <div className="container-site">
         <Breadcrumbs crumbs={[
-          { name: collection?.name ?? product.categoryName, href: `/collections/${product.category}` },
+          ...(collection?.parent ? [{ name: collection.parent.name, href: `/collections/${collection.parent.slug}` }] : []),
+          { name: collection?.name ?? product.categoryName, href: `/collections/${collection?.slug ?? product.category}` },
           { name: product.name, href: `/products/${product.slug}` },
         ]} />
         <div className="grid gap-x-12 gap-y-9 pb-14 lg:grid-cols-12 xl:gap-x-16">
@@ -54,11 +55,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </div>
       <div className="border-t border-line bg-white"><ProductDetails product={product} /></div>
-      <ProductFeatures product={product} />
-      <section className="container-site py-16 md:py-24">
-        <h2 className="heading mb-8 text-2xl md:text-[1.75rem]">Similar parts</h2>
-        <ProductGrid products={related} className="md:grid-cols-4" />
-      </section>
+      {product.features.length > 0 && <ProductFeatures product={product} />}
+      {related.length > 0 && (
+        <section className="container-site py-16 md:py-24">
+          <h2 className="heading mb-8 text-2xl md:text-[1.75rem]">Similar parts</h2>
+          <ProductGrid products={related} className="md:grid-cols-4" />
+        </section>
+      )}
     </>
   );
 }

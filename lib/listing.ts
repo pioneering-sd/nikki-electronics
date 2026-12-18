@@ -1,3 +1,4 @@
+import { categories } from "./data/mock/categories";
 import type { Brand, CategorySlug, ProductSummary } from "./data/types";
 
 /** Listing filters and their URL form, such as ?size=H4,H7&brand=diode&sort=price-asc */
@@ -27,9 +28,13 @@ export const emptyFilters: ListingFilters = {
   category: [], brand: [], size: [], adapter: [], min: null, max: null, inStock: false, sort: "featured",
 };
 
+export const PAGE_SIZE = 24;
+
 /** Blade lengths drop the inch mark in URLs: 22" becomes 22. */
 export const sizeKey = (size: string) => size.replace('"', "");
 export const isLength = (size: string) => size.endsWith('"');
+/** The values a size in the URL may stand for, since the inch mark was dropped. */
+export const sizeValues = (key: string) => [key, `${key}"`];
 export const brandKey = (brand: Brand) => brand.toLowerCase();
 
 export function parseFilters(params: URLSearchParams): ListingFilters {
@@ -51,9 +56,15 @@ export function parseFilters(params: URLSearchParams): ListingFilters {
   };
 }
 
-/** Writes filters back, keeping unrelated parameters such as the search term. */
+export function parsePage(params: URLSearchParams): number {
+  const page = Number(params.get("page") ?? 1);
+  return Number.isInteger(page) && page > 0 && page < 1000 ? page : 1;
+}
+
+/** Writes filters back, keeping unrelated parameters such as the search term. Starts again at page one. */
 export function writeFilters(filters: ListingFilters, base: URLSearchParams): string {
   const params = new URLSearchParams(base);
+  params.delete("page");
   const put = (key: string, value: string | null) => (value ? params.set(key, value) : params.delete(key));
   for (const key of ["category", "brand", "size", "adapter"] as const) put(key, filters[key].join(","));
   put("min", filters.min?.toString() ?? null);
@@ -100,17 +111,11 @@ export interface Facets {
   brands: { value: string; label: string; count: number }[];
   sockets: string[];
   lengths: string[];
+  /** Lens and lamp sizes, such as "3 inch". */
+  dimensions: string[];
   adapters: string[];
   price: { min: number; max: number };
 }
-
-const categoryLabels: Record<CategorySlug, string> = {
-  "led-headlights": "LED headlights",
-  "fog-lights": "Fog lights",
-  "wiper-blades": "Wiper blades",
-  "floor-mats": "Floor mats",
-  accessories: "Accessories",
-};
 
 const tally = <T extends string>(values: T[]) => {
   const counts = new Map<T, number>();
@@ -118,17 +123,37 @@ const tally = <T extends string>(values: T[]) => {
   return [...counts.entries()];
 };
 
-/** Only the filters that make sense for the products on the page. */
-export function buildFacets(products: ProductSummary[]): Facets {
-  const sizes = [...new Set(products.flatMap((product) => product.sizes))];
-  const prices = products.map((product) => product.price.usd);
-  const numeric = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
+const numeric = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
+const isDimension = (size: string) => /\b(inch|lens)$/i.test(size);
+
+interface FacetInput extends Pick<Facets, "categories" | "brands" | "adapters"> {
+  sizes: string[];
+  /** US dollars, any order. */
+  prices: number[];
+}
+
+/** Sorts raw values into the groups the filter panel shows. */
+export function arrangeFacets({ categories, brands, sizes, adapters, prices }: FacetInput): Facets {
   return {
-    categories: tally(products.map((product) => product.category)).map(([value, count]) => ({ value, label: categoryLabels[value], count })),
-    brands: tally(products.map((product) => product.brand)).map(([label, count]) => ({ value: brandKey(label), label, count })),
-    sockets: sizes.filter((size) => !isLength(size)).sort((a, b) => Number(b.startsWith("H")) - Number(a.startsWith("H")) || numeric(a, b)),
+    categories,
+    brands,
+    sockets: sizes.filter((size) => !isLength(size) && !isDimension(size)).sort((a, b) => Number(b.startsWith("H")) - Number(a.startsWith("H")) || numeric(a, b)),
     lengths: sizes.filter(isLength).sort(numeric),
-    adapters: [...new Set(products.flatMap((product) => product.adapters))].sort(numeric),
+    dimensions: sizes.filter(isDimension).sort(numeric),
+    adapters: adapters.sort(numeric),
     price: { min: Math.floor(Math.min(...prices, Infinity)), max: Math.ceil(Math.max(...prices, 0)) },
   };
+}
+
+/** Only the filters that make sense for the products on the page. */
+export function buildFacets(products: ProductSummary[]): Facets {
+  return arrangeFacets({
+    categories: tally(products.map((product) => product.category)).map(([value, count]) => ({
+      value, label: categories.find((category) => category.slug === value)?.name ?? value, count,
+    })),
+    brands: tally(products.map((product) => product.brand)).map(([label, count]) => ({ value: brandKey(label), label, count })),
+    sizes: [...new Set(products.flatMap((product) => product.sizes))],
+    adapters: [...new Set(products.flatMap((product) => product.adapters))],
+    prices: products.map((product) => product.price.usd),
+  });
 }

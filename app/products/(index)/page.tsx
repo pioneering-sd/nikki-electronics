@@ -1,18 +1,17 @@
 import { ListingHeader } from "@/components/listing/listing-header";
 import { ProductListing } from "@/components/listing/product-listing";
-import { getCategories, getProducts } from "@/lib/data";
+import { getCategories } from "@/lib/data";
+import { loadListing } from "@/lib/listing-page";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "All Products",
-  description: "Every LED bulb, fog light, silicone wiper blade, floor mat and accessory from Diode, with filters by socket, size and price.",
+  description: "Every LED bulb, fog light, offroad light, silicone wiper blade, floor mat and accessory at Diode, with filters by socket, size and price.",
   path: "/products",
 });
 
 export default async function ProductsPage({ searchParams }: PageProps<"/products">) {
-  // Reading the query on the server means a shared, filtered link arrives already filtered.
-  await searchParams;
-  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+  const [listing, categories] = await Promise.all([loadListing(searchParams), getCategories()]);
   return (
     <>
       <ListingHeader
@@ -21,7 +20,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
         crumbs={[{ name: "All products", href: "/products" }]}
         links={categories}
       />
-      <div className="container-site pb-24"><ProductListing products={products} /></div>
+      <div className="container-site pb-24"><ProductListing {...listing} /></div>
     </>
   );
 }

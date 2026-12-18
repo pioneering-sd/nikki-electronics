@@ -40,3 +40,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# catalogue import: raw crawl and downloaded images
+/data/x7-raw/
+/data/image-cache/
+
+# catalogue import: supplier content, not for a public repository
+/data/catalogue.normalised.json
+/data/import-review.*
+/data/excluded-images.json

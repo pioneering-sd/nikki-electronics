@@ -1,13 +1,15 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { AdapterDialog } from "@/components/product/adapter-dialog";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/field";
 
+type BulbUse = "led-headlights" | "fog-lights";
+
 interface FindYourFitProps {
-  sockets: string[];
+  sockets: Record<BulbUse, string[]>;
   lengths: string[];
   adapters: string[];
 }
@@ -15,11 +17,12 @@ interface FindYourFitProps {
 /** Sends the customer to a listing that is already filtered. */
 export function FindYourFit({ sockets, lengths, adapters }: FindYourFitProps) {
   const router = useRouter();
+  const [use, setUse] = useState<BulbUse>("led-headlights");
 
   const onBulb = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    router.push(`/collections/${data.get("use")}?size=${data.get("socket")}`);
+    router.push(`/collections/${use}?size=${encodeURIComponent(String(data.get("socket")))}`);
   };
   const onWiper = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -38,10 +41,10 @@ export function FindYourFit({ sockets, lengths, adapters }: FindYourFitProps) {
             <p className="mt-1 text-[0.9375rem] text-soft">The code is printed on the base of your old bulb.</p>
             <div className="mt-5 grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
               <label className="text-sm"><span className="mb-1.5 block text-soft">Where it goes</span>
-                <Select name="use"><option value="led-headlights">Headlight</option><option value="fog-lights">Fog light</option></Select>
+                <Select name="use" value={use} onChange={(event) => setUse(event.target.value as BulbUse)}><option value="led-headlights">Headlight</option><option value="fog-lights">Fog light</option></Select>
               </label>
               <label className="text-sm"><span className="mb-1.5 block text-soft">Socket</span>
-                <Select name="socket" defaultValue="H4">{sockets.map((socket) => <option key={socket}>{socket}</option>)}</Select>
+                <Select key={use} name="socket" defaultValue={sockets[use].includes("H4") ? "H4" : undefined}>{sockets[use].map((socket) => <option key={socket}>{socket}</option>)}</Select>
               </label>
               <Button type="submit" className="h-12">Show bulbs</Button>
             </div>

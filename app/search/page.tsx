@@ -4,7 +4,9 @@ import { ListingHeader } from "@/components/listing/listing-header";
 import { ProductListing } from "@/components/listing/product-listing";
 import { HeaderSearch } from "@/components/layout/header-search";
 import { ProductGrid } from "@/components/product/product-card";
-import { getBestSellers, searchProducts } from "@/lib/data";
+import { getBestSellers } from "@/lib/data";
+import { countActive } from "@/lib/listing";
+import { loadListing } from "@/lib/listing-page";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 async function readQuery(searchParams: PageProps<"/search">["searchParams"]) {
@@ -28,14 +30,16 @@ const suggestions = ["H4", "H7", "amber fog", "silicone beam", "adapter", "Corol
 
 export default async function SearchPage({ searchParams }: PageProps<"/search">) {
   const query = await readQuery(searchParams);
-  const results = await searchProducts(query);
+  const listing = query ? await loadListing(searchParams, { search: query }) : null;
   const crumbs = [{ name: "Search", href: "/search" }];
 
-  if (results.length > 0) {
+  // With filters on, an empty result still shows the filters so they can be removed.
+  if (listing && (listing.result.total > 0 || countActive(listing.filters) > 0)) {
+    const { total } = listing.result;
     return (
       <>
-        <ListingHeader title={`“${query}”`} description={`${results.length} ${results.length === 1 ? "result" : "results"} across the catalogue.`} crumbs={crumbs} />
-        <div className="container-site pb-24"><ProductListing key={query} products={results} /></div>
+        <ListingHeader title={`“${query}”`} description={`${total} ${total === 1 ? "result" : "results"} across the catalogue.`} crumbs={crumbs} />
+        <div className="container-site pb-24"><ProductListing key={query} {...listing} /></div>
       </>
     );
   }

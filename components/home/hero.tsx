@@ -24,7 +24,7 @@ const slides: Slide[] = [
   {
     name: "Lighting",
     title: "LED bulbs built around your socket.",
-    body: "H1 to 9012, from 70W to 200W per pair, with the chips set where the filament used to be.",
+    body: "H1 to 9012, with the chips set where the filament used to be.",
     cta: { label: "Shop LED headlights", href: "/collections/led-headlights" },
     panel: "bg-graphite",
     visual: <HeadlampDiagram className="absolute inset-0 size-full" />,

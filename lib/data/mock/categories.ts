@@ -14,6 +14,24 @@ export const categories: Category[] = [
     description: "Amber, white and dual color LED fog bulbs, plus 3 inch projector units.",
   },
   {
+    slug: "led-auto-bulbs",
+    name: "LED Auto Bulbs",
+    singular: "LED auto bulb",
+    description: "Signal, reverse, plate and cabin bulbs by base type.",
+  },
+  {
+    slug: "projector-lenses",
+    name: "Projector Lenses",
+    singular: "Projector lens",
+    description: "Bi-LED projector units and mini projector bulbs.",
+  },
+  {
+    slug: "offroad-lights",
+    name: "Offroad Lights",
+    singular: "Offroad light",
+    description: "Pods, driving lights and sealed beam replacements for trucks and 4x4s.",
+  },
+  {
     slug: "wiper-blades",
     name: "Wiper Blades",
     singular: "Wiper blade",
@@ -38,24 +56,27 @@ const sub = (parentSlug: Category["slug"], slug: string, name: string, descripti
   return { slug, name, description, category: parentSlug, parent: { slug: parent.slug, name: parent.name } };
 };
 
+/** The same tree as the catalogue_schema migration. */
 export const subcategories: Collection[] = [
-  sub("led-headlights", "high-output-headlights", "High Output Headlight Bulbs", "LED headlight bulbs rated 140W per pair and up."),
-  sub("led-headlights", "everyday-headlights", "Everyday Headlight Bulbs", "90W LED bulbs for daily driving."),
-  sub("led-headlights", "plug-and-play-headlights", "Plug and Play Headlight Bulbs", "Halogen-size LED bulbs that clear most dust caps."),
-  sub("led-headlights", "mini-projector-headlights", "Mini Projector Headlight Bulbs", "LED bulbs with a small projector lens for reflector housings."),
-  sub("fog-lights", "amber-fog-lights", "Amber Fog Lights", "3000K fog bulbs for rain, dust and fog."),
-  sub("fog-lights", "white-fog-lights", "White Fog Lights", "6000K fog bulbs that match white headlights."),
-  sub("fog-lights", "dual-color-fog-lights", "Dual Color Fog Lights", "Amber and white in one fitting, changed with the fog switch."),
-  sub("wiper-blades", "beam-wiper-blades", "Beam Wiper Blades", "One-piece silicone blades without an exposed frame."),
-  sub("wiper-blades", "hybrid-wiper-blades", "Hybrid Wiper Blades", "Framed silicone blades under a covered shell."),
-  sub("wiper-blades", "flat-wiper-blades", "Flat Wiper Blades", "Low profile silicone blades with a clip-on adapter."),
-  sub("wiper-blades", "rear-wipers-and-refills", "Rear Wipers and Refills", "Rear window blades and silicone inserts."),
-  sub("floor-mats", "molded-floor-mats", "Molded Floor Mats", "TPE and rubber mats with a raised edge."),
-  sub("floor-mats", "coil-and-carpet-mats", "Coil and Carpet Mats", "PVC coil and tufted carpet mats."),
-  sub("floor-mats", "trunk-liners", "Trunk Liners", "One-piece liners for the cargo area."),
-  sub("accessories", "bulb-fitting-parts", "Bulb Fitting Parts", "Decoders, relay harnesses, dust caps and base holders."),
-  sub("accessories", "interior-lighting", "Interior Lighting", "T10 and festoon LED bulbs for cabin and plate lights."),
-  sub("accessories", "wiper-adapters", "Wiper Adapters", "Clips that connect a Diode blade to your wiper arm."),
+  sub("led-headlights", "top-level", "Top Level", "The highest output headlight bulbs in the range."),
+  sub("led-headlights", "middle-level", "Middle Level", "Headlight bulbs between entry price and full output."),
+  sub("led-headlights", "entry-level", "Entry Level", "Headlight bulbs at the lowest prices in the range."),
+  sub("led-headlights", "oem-odm", "OEM/ODM", "Headlight bulbs also supplied for private label."),
+  sub("led-headlights", "plug-and-play", "1:1 Plug and Play", "Bulbs the same size as the halogen they replace."),
+  sub("led-auto-bulbs", "t25-t20", "T25/T20", "Turn signal, brake and daytime running bulbs."),
+  sub("led-auto-bulbs", "t15", "T15", "Reverse and backup light bulbs."),
+  sub("led-auto-bulbs", "t10", "T10", "Plate, map, dome and dashboard bulbs."),
+  sub("led-auto-bulbs", "festoon", "Festoon", "Tube bulbs from 31 to 41 mm for cabin and trunk lights."),
+  sub("projector-lenses", "projector-lens", "Projector Lens", "Bi-LED projector units for headlight retrofits."),
+  sub("projector-lenses", "mini-projector-lens", "Mini Projector Lens", "Bulbs with a small projector lens built in."),
+  sub("offroad-lights", "3-inch-pods", '3" Pods', "3 inch work lights."),
+  sub("offroad-lights", "4-inch-pods", '4" Pods', "4 inch work, fog and driving lights."),
+  sub("offroad-lights", "4-5-inch-pods", '4.5" Pods', "4.5 inch driving lights."),
+  sub("offroad-lights", "5-inch-pods", '5" Pods', "5 inch work and driving lights."),
+  sub("offroad-lights", "7-inch-pods", '7" Pods', "7 inch work and driving lights."),
+  sub("offroad-lights", "9-inch-pods", '9" Pods', "9 inch work and driving lights."),
+  sub("offroad-lights", "square-truck-headlights", "Square Truck Headlights", "4x6 and 5x7 inch sealed beam replacements."),
+  sub("offroad-lights", "round-truck-headlights", "Round Truck Headlights", "5.75 and 7 inch round sealed beam replacements."),
 ];
 
 export const edits: Collection[] = [

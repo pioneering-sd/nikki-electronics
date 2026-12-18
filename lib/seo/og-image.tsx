@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
+import { getImageUrl, isStored } from "@/lib/data/images";
 import type { ProductImage } from "@/lib/data/types";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -23,7 +24,9 @@ let assets: ReturnType<typeof loadAssets> | undefined;
 
 /** The image renderer cannot read WebP, so photos are converted first. */
 async function loadPhoto(image: ProductImage): Promise<string> {
-  const file = await readFile(join(root, "public/products", image.path));
+  const file = isStored(image.path)
+    ? Buffer.from(await (await fetch(getImageUrl(image.path, 600))).arrayBuffer())
+    : await readFile(join(root, "public/products", image.path));
   const jpeg = await sharp(file)
     .resize(560, 630, image.fit === "cover" ? { fit: "cover" } : { fit: "contain", background: "#ffffff" })
     .jpeg({ quality: 88 })
@@ -40,7 +43,8 @@ interface OgImageInput {
 /** 1200 x 630 JPEG, well under the 300 KB that WhatsApp accepts. */
 export async function renderOgImage({ title, kicker, image }: OgImageInput): Promise<Response> {
   const { archivo, mono, logo, symbol } = await (assets ??= loadAssets());
-  const photo = image ? await loadPhoto(image) : null;
+  // A missing photo should not cost the whole preview.
+  const photo = image ? await loadPhoto(image).catch(() => null) : null;
   const titleSize = title.length > 42 ? 50 : title.length > 24 ? 60 : 72;
 
   const png = new ImageResponse(

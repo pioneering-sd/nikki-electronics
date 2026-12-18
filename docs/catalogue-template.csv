@@ -1,0 +1,3 @@
+title,brand,category,sku,option1_name,option1_value,option2_name,option2_value,option3_name,option3_value,price_usd,availability,short_description,specs,box_contents,images
+Example Beam Blade,Diode,Wiper Blades,,Length,"22""",Adapter,B1,,,14.50,in stock,One-piece silicone blade. Replace this line with your own text.,Type: Beam; Wiping edge: Silicone; Sold as: Single blade,1 wiper blade; 1 adapter,example-1.jpg; example-2.jpg
+Example Beam Blade,Diode,,,Length,"24""",Adapter,B1,,,15.50,out of stock,,,,

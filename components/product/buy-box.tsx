@@ -52,7 +52,7 @@ export function BuyBox({ product }: { product: Product }) {
     <div>
       <p className="label text-soft">{product.brand}</p>
       <h1 className="display mt-3 text-[2rem] md:text-[2.625rem]">{product.name}</h1>
-      <p className="label mt-3 break-all text-soft" aria-live="polite">SKU {variant.sku}</p>
+      {variant.sku && <p className="label mt-3 break-all text-soft" aria-live="polite">SKU {variant.sku}</p>}
       <div className="mt-5 flex items-baseline gap-4">
         <Price price={variant.price} className="text-[1.75rem] font-medium" />
         <p className={cn("flex items-center gap-2 text-sm", variant.inStock ? "text-soft" : "text-danger")}>
@@ -60,6 +60,7 @@ export function BuyBox({ product }: { product: Product }) {
           {variant.inStock ? "In stock" : "Out of stock"}
         </p>
       </div>
+      {variant.leadTimeNote && <p className="mt-2 text-sm text-soft">{variant.leadTimeNote}</p>}
       <p className="mt-5 max-w-lg text-soft">{product.description}</p>
 
       <div className="mt-7 border-t border-line pt-7">
@@ -73,13 +74,13 @@ export function BuyBox({ product }: { product: Product }) {
         <div ref={actionsRef} className={cn("flex flex-wrap gap-3", product.options.length > 0 && "mt-7")}>
           <Quantity size="lg" value={quantity} max={MAX_QUANTITY} onChange={setQuantity} label="Quantity" />
           <Button size="lg" onClick={addToCart} disabled={!variant.inStock} className="min-w-44 flex-1">{addLabel}</Button>
-          <WhatsAppButton className="w-full" message={`Hello, I have a question about ${product.name} (${variant.sku})${label ? `, ${label}` : ""}.`} />
+          <WhatsAppButton className="w-full" message={`Hello, I have a question about ${product.name}${variant.sku && ` (${variant.sku})`}${label ? `, ${label}` : ""}.`} />
         </div>
         {!variant.inStock && <p className="mt-3 text-sm text-soft">This one is between shipments. Message us for the next date, or choose another option.</p>}
       </div>
 
       <dl className="mt-7 grid grid-cols-[6rem_1fr] gap-y-2.5 border-t border-line pt-6 text-[0.9375rem]">
-        <dt className="text-soft">Warranty</dt><dd>{product.warranty}, against manufacturing faults</dd>
+        {product.warranty && <><dt className="text-soft">Warranty</dt><dd>{product.warranty}, against manufacturing faults</dd></>}
         <dt className="text-soft">Ships to</dt><dd className="price">{country.name}</dd>
       </dl>
 

@@ -2,15 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ListingHeader } from "@/components/listing/listing-header";
 import { ProductListing } from "@/components/listing/product-listing";
-import { getCollectionBySlug, getCollections, getProducts, getSubcollections } from "@/lib/data";
+import { getCollectionBySlug, getSubcollections } from "@/lib/data";
+import { loadListing } from "@/lib/listing-page";
 import { pageMetadata } from "@/lib/seo/metadata";
-
-/** Unknown slugs return a real 404. Set to true once collections come from Supabase. */
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  return (await getCollections()).map(({ slug }) => ({ slug }));
-}
 
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -26,10 +20,9 @@ export async function generateMetadata({ params }: PageProps<"/collections/[slug
 
 export default async function CollectionPage({ params, searchParams }: PageProps<"/collections/[slug]">) {
   const { slug } = await params;
-  await searchParams;
   const collection = await getCollectionBySlug(slug);
   if (!collection) notFound();
-  const [products, subcollections] = await Promise.all([getProducts(slug), getSubcollections(slug)]);
+  const [listing, subcollections] = await Promise.all([loadListing(searchParams, { collection: slug }), getSubcollections(slug)]);
   const { parent } = collection;
 
   return (
@@ -43,7 +36,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
         ]}
         links={subcollections}
       />
-      <div className="container-site pb-24"><ProductListing products={products} /></div>
+      <div className="container-site pb-24"><ProductListing {...listing} /></div>
     </>
   );
 }

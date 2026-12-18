@@ -119,6 +119,11 @@ export function FilterPanel({ facets, filters, onToggle, onChange }: FilterPanel
           <ChipGroup label="Blade length" values={facets.lengths} selected={filters.size} onToggle={(value) => onToggle("size", value)} />
         </Group>
       )}
+      {facets.dimensions.length > 1 && (
+        <Group title="Size">
+          <ChipGroup label="Size" values={facets.dimensions} selected={filters.size} onToggle={(value) => onToggle("size", value)} />
+        </Group>
+      )}
       {facets.adapters.length > 1 && (
         <Group title="Wiper adapter">
           <ChipGroup label="Wiper adapter" values={facets.adapters} selected={filters.adapter} onToggle={(value) => onToggle("adapter", value)} />

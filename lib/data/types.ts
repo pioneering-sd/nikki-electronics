@@ -1,7 +1,11 @@
 import type { Money } from "@/lib/currency/money";
+import type { Facets, ListingFilters } from "@/lib/listing";
 
-export type CategorySlug = "led-headlights" | "fog-lights" | "wiper-blades" | "floor-mats" | "accessories";
-export type Brand = "Diode";
+export type CategorySlug =
+  | "led-headlights" | "fog-lights" | "led-auto-bulbs" | "projector-lenses" | "offroad-lights"
+  | "wiper-blades" | "floor-mats" | "accessories";
+/** The name shown to customers, "Diode" or "X-7SEVEN". Brands are rows in the database. */
+export type Brand = string;
 
 export interface Category {
   slug: CategorySlug;
@@ -41,10 +45,13 @@ export interface ProductOption {
 
 export interface ProductVariant {
   id: string;
+  /** Empty when the supplier gives none. Never invented. */
   sku: string;
   options: Record<string, string>;
   price: Money;
   inStock: boolean;
+  /** Such as "Ships in 2 weeks". */
+  leadTimeNote?: string;
 }
 
 export interface Spec {
@@ -85,6 +92,8 @@ export interface ProductSummary {
 
 export interface Product extends ProductSummary {
   description: string;
+  /** Extra facts from the supplier, one per line. */
+  notes?: string[];
   images: ProductImage[];
   options: ProductOption[];
   variants: ProductVariant[];
@@ -93,4 +102,22 @@ export interface Product extends ProductSummary {
   fitment: string[];
   warranty: string;
   features: ProductFeature[];
+}
+
+/** A page of a listing. Prices in `filters` are whole US dollars. */
+export interface ListingQuery {
+  /** Category, subcategory or edit, such as "best-sellers". */
+  collection?: string;
+  search?: string;
+  filters: ListingFilters;
+  page: number;
+}
+
+export interface ListingResult {
+  products: ProductSummary[];
+  /** Products matching the filters, over all pages. */
+  total: number;
+  pageCount: number;
+  /** Filter choices for the whole collection or search, before filters apply. */
+  facets: Facets;
 }

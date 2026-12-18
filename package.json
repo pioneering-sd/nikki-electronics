@@ -7,7 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "catalogue:crawl": "tsx scripts/catalogue/crawl.ts",
+    "catalogue:normalise": "tsx scripts/catalogue/normalise.ts",
+    "catalogue:review": "tsx scripts/catalogue/review.ts",
+    "catalogue:push": "tsx scripts/catalogue/push.ts",
+    "catalogue:csv": "tsx scripts/catalogue/csv.ts",
+    "catalogue:clear-dummy": "tsx scripts/catalogue/clear-dummy.ts",
+    "db:types": "supabase gen types typescript --linked --schema public > lib/supabase/database.types.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -21,16 +28,18 @@
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
     "sharp": "^0.35.6",
-    "tailwind-merge": "^3.7.3"
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
-    "@tailwindcss/postcss": "4.3.3"
+    "tsx": "^4.23.16",
+    "typescript": "^5"
   }
 }

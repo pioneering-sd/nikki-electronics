@@ -13,6 +13,7 @@ function Bullets({ items }: { items: string[] }) {
 }
 
 export function ProductDetails({ product }: { product: Product }) {
+  const { notes = [] } = product;
   return (
     <section aria-labelledby="specs" className="container-site grid gap-x-16 gap-y-14 py-16 md:py-24 lg:grid-cols-2">
       <div>
@@ -30,12 +31,13 @@ export function ProductDetails({ product }: { product: Product }) {
       </div>
       <div>
         <h2 className="heading text-2xl md:text-[1.75rem]">Before you order</h2>
-        <Accordion type="multiple" defaultValue={["box", "fitment"]} className="mt-6 border-t border-line-strong">
-          <AccordionItem value="box" title="What's in the box"><Bullets items={product.inTheBox} /></AccordionItem>
-          <AccordionItem value="fitment" title="Fitment"><Bullets items={product.fitment} /></AccordionItem>
+        <Accordion type="multiple" defaultValue={["notes", "box", "fitment"]} className="mt-6 border-t border-line-strong">
+          {notes.length > 0 && <AccordionItem value="notes" title="About this part"><Bullets items={notes} /></AccordionItem>}
+          {product.inTheBox.length > 0 && <AccordionItem value="box" title="What's in the box"><Bullets items={product.inTheBox} /></AccordionItem>}
+          {product.fitment.length > 0 && <AccordionItem value="fitment" title="Fitment"><Bullets items={product.fitment} /></AccordionItem>}
           <AccordionItem value="shipping" title="Shipping and warranty">
             <Bullets items={[
-              `Warranty: ${product.warranty} from delivery, against manufacturing faults.`,
+              ...(product.warranty ? [`Warranty: ${product.warranty} from delivery, against manufacturing faults.`] : []),
               "Shipping cost and delivery time depend on your country and are shown at checkout.",
               "Import duty, where it applies, is charged by your local customs office.",
             ]} />

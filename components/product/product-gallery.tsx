@@ -1,12 +1,11 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
-import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
 import { CloseButton, Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { getImageUrl } from "@/lib/data/images";
 import type { CategorySlug, ProductImage } from "@/lib/data/types";
 import { cn } from "@/lib/utils";
+import { ProductImage as Photo } from "./product-image";
 import { ProductVisual } from "./product-visual";
 
 interface ProductGalleryProps {
@@ -87,7 +86,7 @@ export function ProductGallery({ images, category, categoryName, productName }: 
           <CloseButton />
         </div>
         <div className="relative min-h-0 flex-1 overflow-auto bg-white">
-          <Image key={current.path} src={getImageUrl(current.path)} alt={current.alt} fill sizes="100vw" className="object-contain p-4" />
+          <Photo key={current.path} path={current.path} alt={current.alt} fill sizes="100vw" className="object-contain p-4" />
         </div>
         <div className="flex h-18 shrink-0 items-center justify-between border-t border-line px-4">
           <button type="button" aria-label="Previous image" onClick={() => step(-1)} className={arrow}><ChevronLeft className="size-5" aria-hidden /></button>

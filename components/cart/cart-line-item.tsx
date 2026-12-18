@@ -21,7 +21,7 @@ export function CartLineItem({ line, roomy = false }: { line: CartLine; roomy?: 
               {line.name}
             </Link>
             {line.optionLabel && <p className="mt-1 text-sm text-soft">{line.optionLabel}</p>}
-            <p className="label mt-1 break-all text-soft">{line.sku}</p>
+            {line.sku && <p className="label mt-1 break-all text-soft">{line.sku}</p>}
           </div>
           <Price price={line.price} quantity={line.quantity} className={cn("shrink-0 font-medium", roomy && "md:text-lg")} />
         </div>

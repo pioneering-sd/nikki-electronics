@@ -52,6 +52,53 @@ const drawings: Record<CategorySlug, (clip: string) => ReactNode> = {
       <path d="M176 325V350H224V325M188 350V362H212V350" />
     </>
   ),
+  "led-auto-bulbs": () => (
+    <>
+      <path d="M200 14V392" strokeDasharray="10 4 2 4" opacity=".35" />
+      <path d="M150 76Q150 40 200 40T250 76V214H150Z" />
+      <path d="M162 80Q162 52 200 52T238 80V214H162Z" opacity=".6" />
+      <rect x="172" y="84" width="56" height="112" rx="3" />
+      {range(94, 166, 24).map((y) => (
+        <g key={y} fill={gold} stroke={gold}><rect x="180" y={y} width="16" height="16" /><rect x="204" y={y} width="16" height="16" /></g>
+      ))}
+      <path d="M140 214H260V236H140ZM150 236H250L244 332H156Z" />
+      {range(168, 232, 16).map((x) => <path key={x} d={`M${x} 244V324`} opacity=".6" />)}
+      <path d="M156 268H138V292H157M244 268H262V292H243" />
+      <path d="M176 332V366M188 332V366M212 332V366M224 332V366" />
+      <path d="M176 366H188M212 366H224" stroke={gold} strokeWidth="2" />
+    </>
+  ),
+  "projector-lenses": (clip) => (
+    <>
+      <path d="M200 20V380M20 200H380" strokeDasharray="10 4 2 4" opacity=".35" />
+      <path d="M88 76H312L332 96V304L312 324H88L68 304V96Z" />
+      <circle cx="200" cy="200" r="112" /><circle cx="200" cy="200" r="98" opacity=".6" />
+      <clipPath id={clip}><circle cx="200" cy="200" r="84" /></clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <path d="M110 206H186L204 190H290V290H110Z" fill={gold} stroke="none" />
+        {[26, 46, 66].map((radius) => <circle key={radius} cx="200" cy="200" r={radius} opacity=".45" />)}
+      </g>
+      <circle cx="200" cy="200" r="84" />
+      {[[92, 100], [308, 100], [92, 300], [308, 300]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="9" />)}
+      {range(136, 264, 16).map((x) => <path key={x} d={`M${x} 324V350`} opacity=".6" />)}
+      <path d="M128 350H272" />
+    </>
+  ),
+  "offroad-lights": () => (
+    <>
+      <path d="M92 62H308Q326 62 326 80V262Q326 280 308 280H92Q74 280 74 262V80Q74 62 92 62Z" />
+      <path d="M102 78H298Q310 78 310 90V252Q310 264 298 264H102Q90 264 90 252V90Q90 78 102 78Z" opacity=".6" />
+      {[130, 212].flatMap((y) => [142, 200, 258].map((x) => (
+        <g key={`${x}-${y}`}>
+          <circle cx={x} cy={y} r="27" /><circle cx={x} cy={y} r="19" opacity=".6" />
+          <rect x={x - 8} y={y - 8} width="16" height="16" fill={gold} stroke={gold} />
+        </g>
+      )))}
+      <path d="M74 150H52V318H348V150H326M66 164V304H334V164" />
+      <circle cx="59" cy="172" r="4" /><circle cx="341" cy="172" r="4" />
+      <path d="M182 318V338H218V318M190 338V374H210V338M190 348H210M190 358H210" />
+    </>
+  ),
   "wiper-blades": () => (
     <>
       <path d="M36 318Q176 150 366 104" /><path d="M41 327Q182 161 369 115" />

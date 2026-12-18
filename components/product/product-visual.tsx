@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { CategoryArt } from "@/components/art/category-art";
 import { WhiteSymbol } from "@/components/brand/logo";
-import { getImageUrl } from "@/lib/data/images";
 import type { CategorySlug, ProductImage } from "@/lib/data/types";
 import { cn } from "@/lib/utils";
+import { ProductImage as Photo } from "./product-image";
 
 /** Branded stand-in for products without a photo. */
 export function ProductPlaceholder({ category, label, className }: { category: CategorySlug; label?: string; className?: string }) {
@@ -37,8 +36,8 @@ export function ProductVisual({ image, category, categoryName, sizes, eager = fa
     );
   }
   return (
-    <Image
-      src={getImageUrl(image.path)}
+    <Photo
+      path={image.path}
       alt={image.alt}
       fill
       sizes={sizes}

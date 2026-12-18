@@ -38,7 +38,7 @@ export function productJsonLd(product: Product) {
     "@type": "Product",
     name: product.name,
     description: product.description,
-    sku: product.sku,
+    ...(product.sku && { sku: product.sku }),
     brand: { "@type": "Brand", name: product.brand },
     category: product.categoryName,
     image: product.images.length > 0
