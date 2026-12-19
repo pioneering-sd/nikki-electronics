@@ -4,11 +4,16 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { CartProvider } from "@/components/cart/cart-provider";
+import { Analytics } from "@/components/consent/analytics";
+import { ConsentBanner } from "@/components/consent/consent-banner";
+import { CountrySuggestion } from "@/components/currency/country-suggestion";
 import { CurrencyProvider } from "@/components/currency/currency-provider";
 import { pricePendingScript } from "@/components/currency/storage-key";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLinks } from "@/components/layout/skip-links";
 import { JsonLd } from "@/components/seo-json-ld";
+import { SupportButton } from "@/components/support/support-button";
 import { Toaster } from "@/components/ui/toast";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd } from "@/lib/seo/json-ld";
@@ -42,18 +47,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={organizationJsonLd()} />
-        <a href="#main" className="sr-only z-50 bg-gold px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-          Skip to content
-        </a>
+        <SkipLinks />
         <CurrencyProvider>
           <CartProvider>
             <SiteHeader />
             <main id="main" className="flex-1">{children}</main>
             <SiteFooter />
             <CartDrawer />
+            <SupportButton />
+            <ConsentBanner />
+            <CountrySuggestion />
           </CartProvider>
         </CurrencyProvider>
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );

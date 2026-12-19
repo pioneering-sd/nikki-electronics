@@ -2,11 +2,12 @@
 
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CategoryArt } from "@/components/art/category-art";
 import { HeadlampDiagram } from "@/components/art/headlamp-diagram";
 import { ButtonLink } from "@/components/ui/button";
 import { homeWiperImages } from "@/lib/data/adapters";
+import type { Banner } from "@/lib/content/types";
 import { getImageUrl } from "@/lib/data/images";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +16,13 @@ interface Slide {
   name: string;
   title: string;
   body: string;
-  cta: { label: string; href: string };
+  cta: { label: string; href: string } | null;
   panel: string;
   visual: ReactNode;
 }
 
-const slides: Slide[] = [
+/** Shown until a banner is active in the banners table. */
+const builtIn: Slide[] = [
   {
     name: "Lighting",
     title: "LED bulbs built around your socket.",
@@ -60,6 +62,13 @@ const slides: Slide[] = [
   },
 ];
 
+const fromBanner = ({ title, body, cta, image }: Banner): Slide => ({
+  name: title, title, body, cta, panel: "bg-graphite",
+  visual: image
+    ? <Image src={image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+    : <HeadlampDiagram className="absolute inset-0 size-full" />,
+});
+
 const INTERVAL_MS = 6000;
 const control = "grid size-11 place-items-center transition-colors hover:bg-steel hover:text-gold";
 
@@ -71,23 +80,26 @@ const subscribeToMotion = (onChange: () => void) => {
 };
 
 /** Rotates by itself. Starts paused for visitors who ask for reduced motion. */
-export function Hero() {
+export function Hero({ banners }: { banners: Banner[] }) {
+  const slides = banners.length > 0 ? banners.map(fromBanner) : builtIn;
   const [{ active, previous }, setPosition] = useState({ active: 0, previous: 0 });
   const [choice, setChoice] = useState<"play" | "pause" | null>(null);
   const [keyboardInside, setKeyboardInside] = useState(false);
   const prefersStill = useSyncExternalStore(subscribeToMotion, () => window.matchMedia(reducedMotion).matches, () => false);
   const playing = choice ? choice === "play" : !prefersStill;
-  const rotating = playing && !keyboardInside;
+  const single = slides.length === 1;
+  const rotating = !single && playing && !keyboardInside;
 
-  const step = (delta: number) =>
-    setPosition(({ active: from }) => ({ active: (from + delta + slides.length) % slides.length, previous: from }));
+  const count = slides.length;
+  const step = useCallback((delta: number) =>
+    setPosition(({ active: from }) => ({ active: (from + delta + count) % count, previous: from })), [count]);
 
   // Keyed on `active`, so using an arrow restarts the wait.
   useEffect(() => {
     if (!rotating) return;
     const timer = setTimeout(() => step(1), INTERVAL_MS);
     return () => clearTimeout(timer);
-  }, [rotating, active]);
+  }, [rotating, active, step]);
 
   return (
     <section
@@ -104,7 +116,7 @@ export function Hero() {
           const Heading = index === 0 ? "h1" : "h2";
           return (
             <div
-              key={slide.name}
+              key={index}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${slides.length}: ${slide.name}`}
@@ -122,20 +134,20 @@ export function Hero() {
                 <div className="pb-12 pt-9 lg:w-[42%] lg:py-20 lg:pr-4">
                   <Heading className="display text-[2.375rem] sm:text-5xl xl:text-[3.75rem]">{slide.title}</Heading>
                   <p className="mt-5 max-w-md text-lg text-soft lg:mt-7">{slide.body}</p>
-                  <ButtonLink href={slide.cta.href} size="lg" className="mt-7 lg:mt-9">{slide.cta.label}</ButtonLink>
+                  {slide.cta && <ButtonLink href={slide.cta.href} size="lg" className="mt-7 lg:mt-9">{slide.cta.label}</ButtonLink>}
                 </div>
               </div>
             </div>
           );
         })}
       </div>
-      <div className="absolute right-4 top-56 flex divide-x divide-line rounded-md border border-line-strong bg-ink text-white sm:top-82 lg:bottom-6 lg:right-10 lg:top-auto">
+      {!single && <div className="absolute right-4 top-56 flex divide-x divide-line rounded-md border border-line-strong bg-ink text-white sm:top-82 lg:bottom-6 lg:right-10 lg:top-auto">
         <button type="button" aria-label="Previous slide" onClick={() => step(-1)} className={control}><ChevronLeft className="size-5" aria-hidden /></button>
         <button type="button" aria-label={playing ? "Pause slides" : "Play slides"} onClick={() => setChoice(playing ? "pause" : "play")} className={control}>
           {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
         </button>
         <button type="button" aria-label="Next slide" onClick={() => step(1)} className={control}><ChevronRight className="size-5" aria-hidden /></button>
-      </div>
+      </div>}
     </section>
   );
 }

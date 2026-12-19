@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
+import { FileList } from "@/components/content/file-list";
+import { FitsVehicles } from "@/components/fitment/fits-vehicles";
+import type { FileLink, Vehicle } from "@/lib/content/types";
 import type { Product } from "@/lib/data/types";
+import { DeliveryEstimate } from "./delivery-estimate";
 
 function Bullets({ items }: { items: string[] }) {
   return (
@@ -12,7 +16,13 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-export function ProductDetails({ product }: { product: Product }) {
+interface ProductDetailsProps {
+  product: Product;
+  documents: FileLink[];
+  fits: { vehicles: Vehicle[]; total: number };
+}
+
+export function ProductDetails({ product, documents, fits }: ProductDetailsProps) {
   const { notes = [] } = product;
   return (
     <section aria-labelledby="specs" className="container-site grid gap-x-16 gap-y-14 py-16 md:py-24 lg:grid-cols-2">
@@ -31,14 +41,18 @@ export function ProductDetails({ product }: { product: Product }) {
       </div>
       <div>
         <h2 className="heading text-2xl md:text-[1.75rem]">Before you order</h2>
-        <Accordion type="multiple" defaultValue={["notes", "box", "fitment"]} className="mt-6 border-t border-line-strong">
+        <Accordion type="multiple" defaultValue={["notes", "box", "fitment", "vehicles", "documents"]} className="mt-6 border-t border-line-strong">
           {notes.length > 0 && <AccordionItem value="notes" title="About this part"><Bullets items={notes} /></AccordionItem>}
           {product.inTheBox.length > 0 && <AccordionItem value="box" title="What's in the box"><Bullets items={product.inTheBox} /></AccordionItem>}
           {product.fitment.length > 0 && <AccordionItem value="fitment" title="Fitment"><Bullets items={product.fitment} /></AccordionItem>}
-          <AccordionItem value="shipping" title="Shipping and warranty">
+          {documents.length > 0 && <AccordionItem value="documents" title="Documents"><FileList files={documents} /></AccordionItem>}
+          {fits.vehicles.length > 0 && <AccordionItem value="vehicles" title="Fits these vehicles"><FitsVehicles {...fits} /></AccordionItem>}
+          <AccordionItem value="shipping" title="Delivery and returns">
+            <DeliveryEstimate />
             <Bullets items={[
               ...(product.warranty ? [`Warranty: ${product.warranty} from delivery, against manufacturing faults.`] : []),
-              "Shipping cost and delivery time depend on your country and are shown at checkout.",
+              "Shipping cost depends on your country and the weight of the parcel.",
+              "Unused parts in their original pack can be returned. Contact us first.",
               "Import duty, where it applies, is charged by your local customs office.",
             ]} />
             <p className="mt-4 text-[0.9375rem]">

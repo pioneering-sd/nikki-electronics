@@ -1,5 +1,5 @@
 import { siteConfig, type SocialKey } from "@/config/site";
-import { SoonButton } from "@/components/ui/soon-button";
+import { cn } from "@/lib/utils";
 
 const paths: Record<SocialKey, { name: string; d: string }> = {
   facebook: {
@@ -20,25 +20,23 @@ const paths: Record<SocialKey, { name: string; d: string }> = {
   },
 };
 
-const buttonClass = "grid size-11 place-items-center rounded-md border border-line text-soft transition-colors hover:border-line-strong hover:text-fg";
+const linkClass = "grid place-items-center rounded-md text-soft transition-colors hover:text-fg";
 
-export function SocialLinks() {
+/** Only the accounts that have an address in config/site.ts. `small` is for the bar at the top of the page. */
+export function SocialLinks({ small = false, className }: { small?: boolean; className?: string }) {
+  const links = [
+    ...(Object.keys(paths) as SocialKey[]).map((key) => ({
+      name: paths[key].name, href: siteConfig.socials[key],
+      icon: <svg viewBox="0 0 24 24" className={cn("fill-current", small ? "size-3.5" : "size-4.5")} aria-hidden><path d={paths[key].d} /></svg>,
+    })),
+    { name: "WhatsApp", href: siteConfig.contact.whatsapp && `https://wa.me/${siteConfig.contact.whatsapp}`, icon: <WhatsAppIcon className={small ? "size-3.5" : "size-4.5"} /> },
+  ].filter(({ href }) => href);
+  if (links.length === 0) return null;
   return (
-    <ul className="flex gap-2">
-      {(Object.keys(paths) as SocialKey[]).map((key) => {
-        const { name, d } = paths[key];
-        const href = siteConfig.socials[key];
-        const icon = <svg viewBox="0 0 24 24" className="size-4.5 fill-current" aria-hidden><path d={d} /></svg>;
-        return (
-          <li key={key}>
-            {href ? (
-              <a href={href} target="_blank" rel="noreferrer" aria-label={name} className={buttonClass}>{icon}</a>
-            ) : (
-              <SoonButton feature={name} aria-label={name} className={buttonClass}>{icon}</SoonButton>
-            )}
-          </li>
-        );
-      })}
+    <ul className={cn("flex", !small && "gap-2", className)}>
+      {links.map(({ name, href, icon }) => (
+        <li key={name}><a href={href} target="_blank" rel="noreferrer" aria-label={name} className={cn(linkClass, small ? "h-9 w-8" : "size-11 border border-line hover:border-line-strong")}>{icon}</a></li>
+      ))}
     </ul>
   );
 }

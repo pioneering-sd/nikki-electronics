@@ -15,7 +15,12 @@ npm run build      # production build
 npm start          # serve the build
 npm run lint
 npm run typecheck
+npm run test:e2e   # Playwright. Builds on sample data and never touches a real database
 ```
+
+The first test run needs `npx playwright install chromium`. GitHub runs lint, typecheck, build and tests on every pull request.
+
+[docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md) lists every feature, where it lives and what is still sample data.
 
 No environment variables are required, locally or on Vercel. Optional ones are listed in `.env.example`.
 
@@ -24,6 +29,9 @@ No environment variables are required, locally or on Vercel. Optional ones are l
 | What | Where |
 | --- | --- |
 | Company name, tagline, announcement, contact details, WhatsApp number, social links | `config/site.ts` |
+| Sales, dealer and support contacts, marketplaces | `config/site.ts` |
+| Countries not shipped to, shipping estimates, dummy discount code | `config/commerce.ts` |
+| Guides | `content/guides/*.mdx`, listed in `lib/guides.ts` |
 | Menu and footer links | `config/navigation.ts` |
 | Colors, type, radii, motion | `app/globals.css` |
 | Logos | `public/brand/` |
@@ -31,7 +39,7 @@ No environment variables are required, locally or on Vercel. Optional ones are l
 | Product photos | `public/products/` |
 | Exchange rates | `lib/currency/rates.ts` |
 
-An empty string in `config/site.ts` means "client to supply". The site then shows a marked placeholder or an "Available soon" message instead of a broken link.
+An empty string in `config/site.ts` means "client to supply". The site then shows a marked placeholder or leaves the link out.
 
 Dashed "To confirm" notes mark facts the client still has to give us. Find them with `grep -rn ClientNote app`. The four legal pages carry placeholder text and say so at the top.
 
@@ -63,9 +71,12 @@ Copy `.env.example` to `.env.local`, which git ignores.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Site, scripts | Project address |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Site | Public. Reads published products and sends enquiries |
-| `SUPABASE_SECRET_KEY` | Scripts only | Bypasses row level security. Never prefix it with `NEXT_PUBLIC_`, and do not add it to Vercel |
+| `SUPABASE_SECRET_KEY` | Scripts, server | Bypasses row level security. Never prefix it with `NEXT_PUBLIC_`. On Vercel it runs the pack check, invoice uploads and shared rate limits. Without it, `/verify` says it is not working, uploads fail and limits are counted per server |
 | `DATA_SOURCE` | Site | `supabase` or `mock`. Empty picks by keys |
 | `REVALIDATE_SECRET` | Site | Needed by `POST /api/revalidate` |
+| `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_VERCEL_ANALYTICS` | Site | Loaded only after consent |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Site | Turnstile on the forms. Set both |
+| `NEXT_PUBLIC_SENTRY_DSN` | Site | Error reports |
 
 Older projects show an `anon` key and a `service_role` key. Put `anon` in the publishable variable. The scripts also read `SUPABASE_SERVICE_ROLE_KEY`.
 
@@ -104,6 +115,30 @@ npm run catalogue:push
 `products.source` says where a product came from: `x7_import`, `manual` (Diode's own and spreadsheet products) or `seed_dummy` (placeholders). `npm run catalogue:clear-dummy` lists the placeholders, and `npm run catalogue:clear-dummy -- --yes` deletes them.
 
 To add or edit products without code, see [docs/CATALOGUE.md](docs/CATALOGUE.md).
+
+## Other content
+
+These tables are edited in Supabase Studio. Changes show within the hour, or at once with `/api/revalidate`.
+
+| Table | Shows on |
+| --- | --- |
+| `site_settings` | `announcement` is `{"text": "..."}`. `promo` is `{"enabled": true, "text": "...", "code": "...", "link": {"label": "...", "href": "/..."}}` |
+| `banners` | Home page slides. With none active, the built-in slides show |
+| `site_videos`, `product_videos` | Home page row and product gallery. A YouTube ID, or for products a file in `site-assets` |
+| `product_documents`, `catalogues` | Product page downloads and `/catalogue`. Files go in `site-assets` |
+| `dealers`, `faqs`, `vehicles`, `vehicle_fitments` | `/dealers/locations`, `/faq`, `/fitment` |
+| `reviews` | Product pages, only with `status = 'approved'` |
+| `authenticity_codes` | `/verify`. Capitals and digits, no dashes |
+| `notify_requests`, `warranty_registrations` | Not shown. Filled by the forms. No email is sent |
+
+```bash
+npm run content:seed                              # sample dealers, vehicles, FAQs, promo and codes
+npm run content:clear-dummy                       # removes them, and nothing else
+npm run catalogue:fitment -- cars.csv             # checks a vehicle list. Template: docs/fitment-template.csv
+npm run catalogue:fitment -- cars.csv --write     # saves it
+```
+
+Run migrations before deploying code that needs them. Pages fall back to samples without the new tables, but the contact and dealer forms cannot save.
 
 ## Third-party content
 

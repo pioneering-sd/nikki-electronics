@@ -86,15 +86,21 @@ export const footerNav: { title: string; links: NavChild[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Become a dealer", href: "/dealers" },
+      { label: "Dealer locations", href: "/dealers/locations" },
+      { label: "Catalogues", href: "/catalogue" },
       { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Support",
     links: [
+      { label: "Find Your Fit", href: "/fitment" },
+      { label: "Guides", href: "/guides" },
       { label: "FAQ", href: "/faq" },
-      { label: "Shipping", href: "/shipping" },
-      { label: "Refunds", href: "/refunds" },
+      { label: "Warranty", href: "/warranty" },
+      { label: "Genuine check", href: "/verify" },
+      { label: "Wishlist", href: "/wishlist" },
+      { label: "Compare", href: "/compare" },
       { label: "Your account", href: "/account/login" },
     ],
   },
@@ -105,4 +111,6 @@ export const policyNav: NavChild[] = [
   { label: "Terms", href: "/terms" },
   { label: "Shipping", href: "/shipping" },
   { label: "Refunds", href: "/refunds" },
+  { label: "Cookies", href: "/cookies" },
+  { label: "Accessibility", href: "/accessibility" },
 ];

@@ -3,6 +3,7 @@ import { GoldLogo, WhiteSymbol } from "@/components/brand/logo";
 import { SocialLinks } from "@/components/brand/social-icons";
 import { WhatsAppButton } from "@/components/brand/whatsapp-button";
 import { CountrySelector } from "@/components/currency/country-selector";
+import { CookieSettingsButton } from "@/components/consent/consent-banner";
 import { footerNav, policyNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 
@@ -18,7 +19,7 @@ export function SiteFooter() {
             <p className="mt-6 max-w-xs text-soft">
               Lighting, wiper blades, floor mats and accessories from {siteConfig.companyName}.
             </p>
-            <div className="mt-6"><SocialLinks /></div>
+            <SocialLinks className="mt-6" />
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-5">
             {footerNav.map((group) => (
@@ -53,6 +54,7 @@ export function SiteFooter() {
             {policyNav.map((link) => (
               <li key={link.href}><Link href={link.href} className="inline-flex min-h-9 items-center transition-colors hover:text-white">{link.label}</Link></li>
             ))}
+            <li><CookieSettingsButton className="inline-flex min-h-9 items-center transition-colors hover:text-white" /></li>
           </ul>
           <CountrySelector align="start" className="min-h-11 self-start rounded-md border border-line-strong px-4 md:self-auto" />
         </div>
