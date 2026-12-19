@@ -49,3 +49,10 @@ next-env.d.ts
 /data/catalogue.normalised.json
 /data/import-review.*
 /data/excluded-images.json
+
+# playwright
+/test-results/
+/playwright-report/
+
+# supabase cli
+/supabase/.temp/

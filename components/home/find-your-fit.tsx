@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { VehiclePicker } from "@/components/fitment/vehicle-picker";
 import { AdapterDialog } from "@/components/product/adapter-dialog";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/field";
@@ -12,10 +13,12 @@ interface FindYourFitProps {
   sockets: Record<BulbUse, string[]>;
   lengths: string[];
   adapters: string[];
+  /** False while there are no vehicles on file. */
+  hasVehicles: boolean;
 }
 
 /** Sends the customer to a listing that is already filtered. */
-export function FindYourFit({ sockets, lengths, adapters }: FindYourFitProps) {
+export function FindYourFit({ sockets, lengths, adapters, hasVehicles }: FindYourFitProps) {
   const router = useRouter();
   const [use, setUse] = useState<BulbUse>("led-headlights");
 
@@ -35,7 +38,13 @@ export function FindYourFit({ sockets, lengths, adapters }: FindYourFitProps) {
     <section aria-labelledby="fit-title" className="on-dark border-y border-line bg-ink">
       <div className="container-site py-12 md:py-16">
         <h2 id="fit-title" className="display text-[2rem] md:text-[2.75rem]">Find your fit</h2>
-        <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong lg:grid-cols-2">
+        {hasVehicles && (
+          <div className="mt-8 rounded-md border border-line-strong bg-graphite p-5 md:p-7">
+            <h3 className="heading mb-5 text-lg">By car</h3>
+            <VehiclePicker />
+          </div>
+        )}
+        <div className="mt-4 grid gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong lg:grid-cols-2">
           <form onSubmit={onBulb} className="bg-graphite p-5 md:p-7">
             <h3 className="heading text-lg">Bulb, by socket</h3>
             <p className="mt-1 text-[0.9375rem] text-soft">The code is printed on the base of your old bulb.</p>

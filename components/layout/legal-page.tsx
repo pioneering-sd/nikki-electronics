@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { policyNav } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -13,11 +14,14 @@ interface LegalPageProps {
   path: string;
   summary: string;
   sections: LegalSection[];
+  /** Text we can stand behind as it is, so no placeholder notice. */
+  final?: boolean;
+  children?: ReactNode;
 }
 
 const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-export function LegalPage({ title, path, summary, sections }: LegalPageProps) {
+export function LegalPage({ title, path, summary, sections, final = false, children }: LegalPageProps) {
   return (
     <div className="container-site pb-24">
       <Breadcrumbs crumbs={[{ name: title, href: path }]} />
@@ -34,9 +38,12 @@ export function LegalPage({ title, path, summary, sections }: LegalPageProps) {
         <article className="order-1 max-w-2xl lg:order-2 lg:col-span-8">
           <h1 className="display text-[2.5rem] md:text-5xl">{title}</h1>
           <p className="mt-5 text-lg text-soft">{summary}</p>
-          <p className="mt-6 rounded-md border border-dashed border-gold-deep px-4 py-3 text-[0.9375rem]">
-            Placeholder text for layout review. The final policy needs to come from the client or their lawyer.
-          </p>
+          {!final && (
+            <p className="mt-6 rounded-md border border-dashed border-gold-deep px-4 py-3 text-[0.9375rem]">
+              Placeholder text for layout review. The final policy needs to come from the client or their lawyer.
+            </p>
+          )}
+          {children}
           {sections.map((section) => (
             <section key={section.title} id={anchor(section.title)} className="mt-11">
               <h2 className="heading text-xl md:text-2xl">{section.title}</h2>

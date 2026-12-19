@@ -38,7 +38,7 @@ export function MobileMenu() {
             ))}
           </Accordion>
           <ul>
-            {[...pages, { label: "Contact", href: "/contact" }].map((item) => (
+            {[...pages, { label: "Find Your Fit", href: "/fitment" }, { label: "Dealer locations", href: "/dealers/locations" }, { label: "Wishlist", href: "/wishlist" }, { label: "Contact", href: "/contact" }].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} onClick={close} className="heading flex items-center justify-between border-b border-line py-5 text-[1.0625rem]">
                   {item.label}

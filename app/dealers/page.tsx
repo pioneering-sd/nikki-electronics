@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DealerForm } from "@/components/forms/enquiry-forms";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ButtonLink } from "@/components/ui/button";
@@ -11,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 const benefits = [
-  { title: "Trade pricing", body: "A separate price list by volume, across every category.", note: "discount tiers and minimum order" },
+  { title: "Trade pricing", body: "A separate price list by volume, across every category.", note: "discount tiers" },
   { title: "One order, whole range", body: "Bulbs, fog lights, blades, mats and accessories on the same invoice and in the same shipment." },
   { title: "Retail-ready packs", body: "Blades and bulbs arrive boxed, with the SKU on the pack, ready for the shelf." },
   { title: "Fitment support", body: "Your counter staff can send us a vehicle or a photo and get the part number back.", note: "support hours and channel" },
@@ -40,6 +41,12 @@ export default function DealersPage() {
           <div className="lg:col-span-4">
             <h2 className="display text-[2rem] md:text-[2.75rem]">Dealer enquiry</h2>
             <p className="mt-4 text-lg text-soft">A few details so the first reply can include the right price list.</p>
+            <div className="mt-7 border-l-2 border-gold pl-4">
+              <p className="font-medium">Minimum order</p>
+              <p className="mt-1 text-soft">Dealer prices start from a minimum order. The quantity is confirmed with your first quote.</p>
+              <p className="mt-3"><ClientNote>minimum order for dealers</ClientNote></p>
+            </div>
+            <p className="mt-7"><Link href="/dealers/locations" className="link">See dealer locations</Link></p>
           </div>
           <div className="lg:col-span-8"><DealerForm /></div>
         </div>

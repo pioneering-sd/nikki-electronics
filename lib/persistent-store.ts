@@ -55,7 +55,16 @@ export function createPersistentStore<T>(key: string, initial: T, parse: (raw: s
 
   const useStore = () => useSyncExternalStore(subscribe, getSnapshot, () => initial);
 
-  return { useStore, set };
+  /** Whether this visitor ever saved a value. Browser only. */
+  const isSaved = () => {
+    try {
+      return window.localStorage.getItem(key) !== null;
+    } catch {
+      return false;
+    }
+  };
+
+  return { useStore, set, isSaved };
 }
 
 const noop = () => () => {};

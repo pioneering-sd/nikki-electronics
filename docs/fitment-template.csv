@@ -1,0 +1,2 @@
+make,model,year_from,year_to,low_beam,high_beam,fog,wiper_driver_in,wiper_passenger_in,wiper_rear_in,wiper_adapter,note
+Sample Motors,Example Model,2015,2020,H7,H1,H11,24,18,14,B1,Delete this line

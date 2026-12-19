@@ -1,67 +1,19 @@
 "use client";
 
-import { useState, useTransition, type ReactNode } from "react";
-import { sendContactEnquiry, sendDealerEnquiry, type EnquiryResult } from "@/app/actions/enquiries";
-import { useCurrency } from "@/components/currency/currency-provider";
+import { sendContactEnquiry, sendDealerEnquiry } from "@/app/actions/enquiries";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/field";
-import { countries } from "@/lib/currency/countries";
+import { contactTypes, dealerTypes } from "@/config/enquiries";
 import { email, minLength, phone, required } from "@/lib/validation";
 import { FormField } from "./form-field";
+import { CountryField, Done, formClass, previewNote, SendError, SpamGuard, useSend } from "./form-parts";
 import { useValidatedForm } from "./use-validated-form";
-
-function CountryField({ error }: { error?: string | null }) {
-  const { country } = useCurrency();
-  return (
-    <FormField label="Country" error={error}>
-      {(field) => (
-        <Select {...field} key={country.code} name="country" defaultValue={country.code} autoComplete="country" className="bg-white">
-          {countries.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}
-        </Select>
-      )}
-    </FormField>
-  );
-}
-
-/** People never see this field. Bots fill it in, and the server then drops the message. */
-function Trap() {
-  return (
-    <div aria-hidden className="absolute -left-[999rem]">
-      <label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
-    </div>
-  );
-}
-
-function useEnquiry(send: (form: FormData) => Promise<EnquiryResult>) {
-  const [result, setResult] = useState<EnquiryResult | null>(null);
-  const [pending, startTransition] = useTransition();
-  const submit = (form: HTMLFormElement) => {
-    const data = new FormData(form);
-    startTransition(async () => setResult(await send(data).catch((): EnquiryResult => "failed")));
-  };
-  return { result, pending, submit, reset: () => setResult(null) };
-}
-
-function SendError() {
-  return <p role="alert" className="text-danger sm:col-span-2">That did not send. Check your connection and try again in a minute.</p>;
-}
-
-/** Shown in place of the form after it is sent, or checked when there is nowhere to send it. */
-function Done({ title, children, onReset }: { title: string; children: ReactNode; onReset: () => void }) {
-  return (
-    <div role="status" className="rounded-md border border-line border-l-2 border-l-gold bg-white p-7 md:p-9">
-      <p className="heading text-2xl">{title}</p>
-      <p className="mt-3 text-soft">{children}</p>
-      <Button variant="outline" className="mt-6" onClick={onReset}>Back to the form</Button>
-    </div>
-  );
-}
 
 const businessTypes = ["Retail shop", "Workshop or garage", "Distributor or importer", "Online seller", "Fleet", "Other"];
 const interests = ["LED headlights", "Fog lights", "LED auto bulbs", "Projector lenses", "Offroad lights", "Wiper blades", "Floor mats", "Accessories"];
 
 export function DealerForm() {
-  const { result, pending, submit, reset } = useEnquiry(sendDealerEnquiry);
+  const { result, pending, submit, reset } = useSend(sendDealerEnquiry);
   const { errors, formProps } = useValidatedForm(
     {
       company: required("Enter your company name."),
@@ -73,11 +25,16 @@ export function DealerForm() {
     submit,
   );
   if (result === "sent") return <Done title="Enquiry received." onReset={reset}>We will reply to the email address you gave.</Done>;
-  if (result === "preview") return <Done title="Your details check out." onReset={reset}>This is a design preview, so nothing was sent. Dealer enquiries go live with the store.</Done>;
+  if (result === "preview") return <Done title="Your details check out." onReset={reset}>{previewNote}</Done>;
 
   return (
-    <form {...formProps} className="relative grid gap-5 overflow-x-clip sm:grid-cols-2">
-      <Trap />
+    <form {...formProps} className={formClass}>
+      <SpamGuard />
+      <div className="sm:col-span-2">
+        <FormField label="Enquiry type">
+          {(field) => <Select {...field} name="enquiryType" className="bg-white">{dealerTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</Select>}
+        </FormField>
+      </div>
       <FormField label="Company" error={errors.company}>{(field) => <Input {...field} name="company" autoComplete="organization" className="bg-white" />}</FormField>
       <FormField label="Contact name" error={errors.name}>{(field) => <Input {...field} name="name" autoComplete="name" className="bg-white" />}</FormField>
       <FormField label="Email" error={errors.email}>{(field) => <Input {...field} name="email" type="email" autoComplete="email" className="bg-white" />}</FormField>
@@ -105,24 +62,29 @@ export function DealerForm() {
       <div className="sm:col-span-2">
         <FormField label="Anything else" optional hint="Expected volumes, cities you cover, brands you carry now.">{(field) => <Textarea {...field} name="message" className="bg-white" />}</FormField>
       </div>
-      {result === "failed" && <SendError />}
+      <SendError result={result} />
       <Button type="submit" size="lg" disabled={pending} className="sm:justify-self-start">{pending ? "Sending" : "Send enquiry"}</Button>
     </form>
   );
 }
 
 export function ContactForm() {
-  const { result, pending, submit, reset } = useEnquiry(sendContactEnquiry);
+  const { result, pending, submit, reset } = useSend(sendContactEnquiry);
   const { errors, formProps } = useValidatedForm(
     { name: required("Enter your name."), email, message: minLength(10, "Tell us a little more, at least 10 characters.") },
     submit,
   );
   if (result === "sent") return <Done title="Message received." onReset={reset}>We will reply to the email address you gave.</Done>;
-  if (result === "preview") return <Done title="Your details check out." onReset={reset}>This is a design preview, so nothing was sent. The contact form goes live with the store.</Done>;
+  if (result === "preview") return <Done title="Your details check out." onReset={reset}>{previewNote}</Done>;
 
   return (
-    <form {...formProps} className="relative grid gap-5 overflow-x-clip sm:grid-cols-2">
-      <Trap />
+    <form {...formProps} className={formClass}>
+      <SpamGuard />
+      <div className="sm:col-span-2">
+        <FormField label="What is it about?">
+          {(field) => <Select {...field} name="type" className="bg-white">{contactTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</Select>}
+        </FormField>
+      </div>
       <FormField label="Name" error={errors.name}>{(field) => <Input {...field} name="name" autoComplete="name" className="bg-white" />}</FormField>
       <FormField label="Email" error={errors.email}>{(field) => <Input {...field} name="email" type="email" autoComplete="email" className="bg-white" />}</FormField>
       <FormField label="Car make, model and year" optional>{(field) => <Input {...field} name="vehicle" placeholder="Toyota Corolla 2021" className="bg-white" />}</FormField>
@@ -130,7 +92,7 @@ export function ContactForm() {
       <div className="sm:col-span-2">
         <FormField label="Message" error={errors.message}>{(field) => <Textarea {...field} name="message" className="min-h-40 bg-white" />}</FormField>
       </div>
-      {result === "failed" && <SendError />}
+      <SendError result={result} />
       <Button type="submit" size="lg" disabled={pending} className="sm:justify-self-start">{pending ? "Sending" : "Send message"}</Button>
     </form>
   );

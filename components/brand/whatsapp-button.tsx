@@ -1,19 +1,19 @@
-"use client";
-
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { buttonClass } from "@/components/ui/button";
-import { toast } from "@/components/ui/toast";
 import { WhatsAppIcon } from "./social-icons";
 
 interface WhatsAppButtonProps {
   message: string;
   label?: string;
+  /** Used while there is no number, when the button opens the contact page. */
+  fallbackLabel?: string;
   size?: "md" | "lg";
   className?: string;
 }
 
-/** Opens a WhatsApp chat once a number is set in config/site.ts. */
-export function WhatsAppButton({ message, label = "Enquire on WhatsApp", size = "lg", className }: WhatsAppButtonProps) {
+/** Opens a WhatsApp chat once a number is set in config/site.ts, and the contact page until then. */
+export function WhatsAppButton({ message, label = "Enquire on WhatsApp", fallbackLabel = "Ask us a question", size = "lg", className }: WhatsAppButtonProps) {
   const number = siteConfig.contact.whatsapp as string;
   const content = (
     <>
@@ -27,8 +27,6 @@ export function WhatsAppButton({ message, label = "Enquire on WhatsApp", size = 
       {content}
     </a>
   ) : (
-    <button type="button" className={style} onClick={() => toast("WhatsApp enquiries: available soon")}>
-      {content}
-    </button>
+    <Link href="/contact" className={style}>{fallbackLabel}</Link>
   );
 }

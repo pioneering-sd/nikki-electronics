@@ -22,6 +22,9 @@ const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 
 const countryStore = createPersistentStore<string>(COUNTRY_STORAGE_KEY, DEFAULT_COUNTRY.code, (raw) => raw);
 
+/** Whether the visitor chose a country themselves. Browser only. */
+export const hasChosenCountry = countryStore.isSaved;
+
 /**
  * The only place that knows where prices come from. To move to live rates or
  * fixed per-country prices, change `convert` in lib/currency/format.ts or the
